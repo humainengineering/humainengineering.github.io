@@ -4,13 +4,15 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Videos — HUMAIN Engineering</title>
-  <meta name="description" content="Technical video content from HUMAIN Engineering covering HSEQI, process safety, integrity, tools, and AI-enabled engineering workflows."/>
+
+  <meta name="description" content="Technical video content from HUMAIN Engineering covering process safety, LOPA, ORA, integrity, and engineering decision support."/>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
   <style>
-    :root {
+
+    :root{
       --ink:#0a0f1a;
       --ink-soft:#1c2333;
       --steel:#2d3a52;
@@ -23,86 +25,137 @@
       --live:#1a9e6f;
     }
 
-    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
-    html { scroll-behavior:smooth; font-size:16px; }
+    *, *::before, *::after{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
 
-    body {
+    html{
+      scroll-behavior:smooth;
+      font-size:16px;
+    }
+
+    body{
       font-family:'Instrument Sans', sans-serif;
       background:var(--white);
       color:var(--ink);
       overflow-x:hidden;
     }
 
-    .container { max-width:1140px; margin:0 auto; padding:0 2rem; }
+    .container{
+      max-width:1140px;
+      margin:0 auto;
+      padding:0 2rem;
+    }
 
-    nav {
-      position:fixed; top:0; left:0; right:0; z-index:200;
+    nav{
+      position:fixed;
+      top:0;
+      left:0;
+      right:0;
+      z-index:200;
       background:rgba(10,15,26,0.96);
       backdrop-filter:blur(16px);
       border-bottom:1px solid rgba(255,255,255,0.07);
     }
 
-    .nav-inner {
-      max-width:1140px; margin:0 auto; padding:0 2rem;
-      height:62px; display:flex; align-items:center; justify-content:space-between;
+    .nav-inner{
+      max-width:1140px;
+      margin:0 auto;
+      padding:0 2rem;
+      height:62px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
     }
 
-    .nav-brand { display:flex; align-items:baseline; text-decoration:none; }
-    .nav-brand-hum { font-family:'Syne',sans-serif; font-weight:800; font-size:1.35rem; color:var(--white); letter-spacing:1px; }
-    .nav-brand-ai { font-family:'Syne',sans-serif; font-weight:800; font-size:1.35rem; color:var(--accent); letter-spacing:1px; }
-    .nav-brand-rest { font-family:'Syne',sans-serif; font-weight:400; font-size:0.9rem; color:rgba(255,255,255,0.5); letter-spacing:4px; margin-left:4px; }
+    .nav-brand{
+      display:flex;
+      align-items:baseline;
+      text-decoration:none;
+    }
 
-    .nav-links { display:flex; align-items:center; gap:2.5rem; list-style:none; }
-    .nav-links a { color:rgba(255,255,255,0.6); text-decoration:none; font-size:0.85rem; font-weight:500; transition:color 0.2s; }
-    .nav-links a:hover, .nav-links a.active { color:var(--white); }
+    .nav-brand-hum{
+      font-family:'Syne',sans-serif;
+      font-weight:800;
+      font-size:1.35rem;
+      color:var(--white);
+      letter-spacing:1px;
+    }
 
-    .nav-links .nav-contact {
+    .nav-brand-ai{
+      font-family:'Syne',sans-serif;
+      font-weight:800;
+      font-size:1.35rem;
+      color:var(--accent);
+      letter-spacing:1px;
+    }
+
+    .nav-brand-rest{
+      font-family:'Syne',sans-serif;
+      font-weight:400;
+      font-size:0.9rem;
+      color:rgba(255,255,255,0.5);
+      letter-spacing:4px;
+      margin-left:4px;
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:2.5rem;
+      list-style:none;
+    }
+
+    .nav-links a{
+      color:rgba(255,255,255,0.6);
+      text-decoration:none;
+      font-size:0.85rem;
+      font-weight:500;
+      transition:color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active{
+      color:var(--white);
+    }
+
+    .nav-links .nav-contact{
       color:var(--accent) !important;
       border:1px solid rgba(200,134,26,0.4);
       padding:7px 16px;
       border-radius:4px;
     }
 
-    .nav-links .nav-contact:hover {
+    .nav-links .nav-contact:hover{
       background:var(--accent);
       color:var(--ink) !important;
-      border-color:var(--accent);
     }
 
-    .nav-toggle {
-      display:none;
-      flex-direction:column;
-      gap:5px;
-      cursor:pointer;
-      background:none;
-      border:none;
-      padding:4px;
-    }
-
-    .nav-toggle span {
-      width:22px;
-      height:2px;
-      background:rgba(255,255,255,0.6);
-      border-radius:2px;
-    }
-
-    .page-header {
+    .page-header{
       padding-top:62px;
       background:var(--ink);
       position:relative;
       overflow:hidden;
     }
 
-    .page-header-stripe {
+    .page-header-stripe{
       position:absolute;
       top:62px;
       left:0;
       right:0;
       height:3px;
-      background:repeating-linear-gradient(90deg, var(--accent) 0,var(--accent) 40px, var(--ink) 40px, var(--ink) 80px);
+      background:repeating-linear-gradient(
+        90deg,
+        var(--accent) 0,
+        var(--accent) 40px,
+        var(--ink) 40px,
+        var(--ink) 80px
+      );
     }
 
-    .page-header-bg {
+    .page-header-bg{
       position:absolute;
       inset:0;
       background-image:
@@ -111,26 +164,26 @@
       background-size:80px 80px;
     }
 
-    .page-header-inner {
+    .page-header-inner{
       position:relative;
       z-index:2;
       padding:80px 0 70px;
     }
 
-    .page-eyebrow {
+    .page-eyebrow{
       display:flex;
       align-items:center;
       gap:12px;
       margin-bottom:1.5rem;
     }
 
-    .page-eyebrow-line {
+    .page-eyebrow-line{
       width:32px;
       height:1px;
       background:var(--accent);
     }
 
-    .page-eyebrow span {
+    .page-eyebrow span{
       font-family:'Courier New', monospace;
       font-size:0.72rem;
       color:var(--accent);
@@ -138,7 +191,7 @@
       letter-spacing:3px;
     }
 
-    .page-header h1 {
+    .page-header h1{
       font-family:'Syne', sans-serif;
       font-weight:800;
       font-size:clamp(2.4rem, 5vw, 4rem);
@@ -147,22 +200,24 @@
       margin-bottom:1.25rem;
     }
 
-    .page-header h1 span { color:var(--accent); }
+    .page-header h1 span{
+      color:var(--accent);
+    }
 
-    .page-header-desc {
+    .page-header-desc{
       font-family:'Instrument Serif', serif;
       font-size:1.15rem;
       color:rgba(255,255,255,0.5);
       line-height:1.75;
-      max-width:680px;
+      max-width:720px;
     }
 
-    .page-header-desc strong {
+    .page-header-desc strong{
       color:rgba(255,255,255,0.8);
       font-style:italic;
     }
 
-    .page-header-meta {
+    .page-header-meta{
       display:flex;
       gap:2rem;
       flex-wrap:wrap;
@@ -171,16 +226,18 @@
       border-top:1px solid rgba(255,255,255,0.08);
     }
 
-    .meta-val {
+    .meta-val{
       font-family:'Syne', sans-serif;
       font-weight:700;
       font-size:1.4rem;
       color:var(--white);
     }
 
-    .meta-val span { color:var(--accent); }
+    .meta-val span{
+      color:var(--accent);
+    }
 
-    .meta-label {
+    .meta-label{
       font-family:'Courier New', monospace;
       font-size:0.68rem;
       color:var(--muted);
@@ -189,19 +246,19 @@
       margin-top:4px;
     }
 
-    .ticker {
+    .ticker{
       background:var(--accent);
       overflow:hidden;
       white-space:nowrap;
       padding:10px 0;
     }
 
-    .ticker-track {
+    .ticker-track{
       display:inline-block;
       animation:ticker 30s linear infinite;
     }
 
-    .ticker-track span {
+    .ticker-track span{
       font-family:'Courier New', monospace;
       font-size:0.75rem;
       font-weight:600;
@@ -211,92 +268,28 @@
       padding:0 2.5rem;
     }
 
-    .ticker-track span::before { content:'▶  '; }
-
-    @keyframes ticker {
-      from { transform:translateX(0); }
-      to { transform:translateX(-50%); }
+    .ticker-track span::before{
+      content:'▶ ';
     }
 
-    .section-tag {
-      font-family:'Courier New', monospace;
-      font-size:0.7rem;
-      color:var(--accent);
-      text-transform:uppercase;
-      letter-spacing:3px;
-      margin-bottom:1.25rem;
-      display:flex;
-      align-items:center;
-      gap:10px;
+    @keyframes ticker{
+      from{ transform:translateX(0); }
+      to{ transform:translateX(-50%); }
     }
 
-    .section-tag::before {
-      content:'';
-      width:20px;
-      height:1px;
-      background:var(--accent);
-    }
-
-    .filter-section {
-      padding:60px 0 0;
+    .featured-section{
+      padding:70px 0;
       background:var(--white);
     }
 
-    .filter-row {
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      flex-wrap:wrap;
-      gap:1rem;
-      margin-bottom:2.5rem;
-    }
-
-    .filter-left h2 {
-      font-family:'Syne', sans-serif;
-      font-weight:700;
-      font-size:clamp(1.8rem, 3vw, 2.4rem);
-      color:var(--ink);
-    }
-
-    .filter-tags {
-      display:flex;
-      gap:0.5rem;
-      flex-wrap:wrap;
-    }
-
-    .filter-btn {
-      font-family:'Courier New', monospace;
-      font-size:0.72rem;
-      letter-spacing:1px;
-      text-transform:uppercase;
-      padding:7px 14px;
-      border-radius:3px;
-      border:1px solid var(--rule);
-      background:var(--fog);
-      color:var(--muted);
-      cursor:pointer;
-      transition:all 0.2s;
-    }
-
-    .filter-btn:hover, .filter-btn.active {
-      background:var(--ink);
-      color:var(--white);
-      border-color:var(--accent);
-    }
-
-    .featured-section {
-      padding:40px 0 60px;
-      background:var(--white);
-    }
-
-    .featured-grid {
+    .featured-grid{
       display:grid;
       grid-template-columns:3fr 2fr;
       gap:3rem;
       align-items:start;
     }
 
-    .featured-embed {
+    .featured-embed{
       position:relative;
       aspect-ratio:16/9;
       background:var(--ink);
@@ -304,7 +297,7 @@
       overflow:hidden;
     }
 
-    .featured-embed iframe {
+    .featured-embed iframe{
       position:absolute;
       inset:0;
       width:100%;
@@ -312,36 +305,24 @@
       border:none;
     }
 
-    .featured-label {
+    .featured-label{
       font-family:'Courier New', monospace;
       font-size:0.65rem;
       color:var(--live);
       text-transform:uppercase;
       letter-spacing:2px;
       margin-bottom:1rem;
-      display:flex;
-      align-items:center;
-      gap:6px;
     }
 
-    .featured-label::before {
-      content:'';
-      width:6px;
-      height:6px;
-      background:var(--accent);
-      border-radius:50%;
-    }
-
-    .featured-info h3 {
+    .featured-info h3{
       font-family:'Syne', sans-serif;
       font-weight:700;
-      font-size:1.4rem;
-      color:var(--ink);
-      line-height:1.25;
+      font-size:1.5rem;
+      line-height:1.3;
       margin-bottom:1rem;
     }
 
-    .featured-info p {
+    .featured-info p{
       font-family:'Instrument Serif', serif;
       font-size:1rem;
       color:var(--muted);
@@ -349,25 +330,23 @@
       margin-bottom:1.5rem;
     }
 
-    .video-meta-row {
+    .video-meta-row{
       display:flex;
       flex-wrap:wrap;
       gap:0.75rem;
       margin-bottom:1.5rem;
     }
 
-    .video-tag {
+    .video-tag{
       font-family:'Courier New', monospace;
       font-size:0.65rem;
-      letter-spacing:0.5px;
       background:var(--fog);
       border:1px solid var(--rule);
       padding:3px 9px;
-      border-radius:2px;
       color:var(--muted);
     }
 
-    .btn-amber {
+    .btn-amber{
       background:var(--accent);
       color:var(--ink);
       padding:11px 22px;
@@ -375,52 +354,22 @@
       text-decoration:none;
       font-weight:600;
       font-size:0.88rem;
-      transition:all 0.2s;
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
     }
 
-    .btn-amber:hover {
-      background:#e09a25;
-      transform:translateY(-1px);
-      box-shadow:0 6px 20px rgba(200,134,26,0.35);
-    }
-
-    .btn-ghost {
-      background:transparent;
-      color:var(--steel);
-      padding:11px 22px;
-      border-radius:4px;
-      text-decoration:none;
-      font-weight:500;
-      font-size:0.88rem;
-      border:1px solid var(--rule);
-      transition:all 0.2s;
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-    }
-
-    .btn-ghost:hover {
-      border-color:var(--ink);
-      color:var(--ink);
-    }
-
-    .videos-section {
+    .videos-section{
       padding:0 0 80px;
       background:var(--white);
     }
 
-    .videos-grid {
+    .videos-grid{
       display:grid;
-      grid-template-columns:repeat(2, 1fr);
+      grid-template-columns:repeat(2,1fr);
       gap:2px;
       background:var(--rule);
       border:1px solid var(--rule);
     }
 
-    .video-card {
+    .video-card{
       background:var(--white);
       text-decoration:none;
       display:flex;
@@ -429,16 +378,17 @@
       cursor:pointer;
     }
 
-    .video-card:hover { background:var(--fog); }
+    .video-card:hover{
+      background:var(--fog);
+    }
 
-    .video-thumb {
+    .video-thumb{
       position:relative;
       aspect-ratio:16/9;
       background:var(--ink);
-      overflow:hidden;
     }
 
-    .video-thumb iframe {
+    .video-thumb iframe{
       position:absolute;
       inset:0;
       width:100%;
@@ -447,402 +397,127 @@
       pointer-events:none;
     }
 
-    .video-thumb-overlay {
-      position:absolute;
-      inset:0;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      transition:background 0.2s;
-    }
-
-    .video-card:hover .video-thumb-overlay {
-      background:rgba(10,15,26,0.3);
-    }
-
-    .play-btn {
-      width:48px;
-      height:48px;
-      border-radius:50%;
-      background:rgba(200,134,26,0);
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      transition:all 0.2s;
-    }
-
-    .play-btn svg {
-      fill:white;
-      opacity:0;
-      transition:opacity 0.2s;
-    }
-
-    .video-card:hover .play-btn {
-      background:var(--accent);
-    }
-
-    .video-card:hover .play-btn svg {
-      opacity:1;
-    }
-
-    .video-body {
+    .video-body{
       padding:1.5rem 1.75rem 2rem;
       flex:1;
       display:flex;
       flex-direction:column;
     }
 
-    .video-topic {
+    .video-topic{
       font-family:'Courier New', monospace;
       font-size:0.65rem;
       color:var(--accent2);
       text-transform:uppercase;
       letter-spacing:2px;
       margin-bottom:0.75rem;
-      display:flex;
-      align-items:center;
-      gap:8px;
     }
 
-    .video-topic::before {
-      content:'';
-      width:12px;
-      height:1px;
-      background:var(--accent2);
-    }
-
-    .video-card h3 {
+    .video-card h3{
       font-family:'Syne', sans-serif;
       font-weight:600;
-      font-size:0.95rem;
-      color:var(--ink);
+      font-size:1rem;
       line-height:1.4;
-      margin-bottom:0.6rem;
+      margin-bottom:0.75rem;
     }
 
-    .video-card p {
-      font-size:0.82rem;
+    .video-card p{
+      font-size:0.85rem;
       color:var(--muted);
-      line-height:1.65;
+      line-height:1.7;
       margin-bottom:1rem;
       flex:1;
     }
 
-    .video-footer {
+    .video-footer{
       display:flex;
-      align-items:center;
       justify-content:space-between;
+      align-items:center;
       padding-top:0.75rem;
       border-top:1px solid var(--rule);
     }
 
-    .video-dur {
+    .video-dur{
       font-family:'Courier New', monospace;
       font-size:0.65rem;
       color:var(--muted);
-      letter-spacing:1px;
     }
 
-    .video-arrow {
-      font-size:0.85rem;
-      color:var(--rule);
-      transition:color 0.2s, transform 0.2s;
-    }
-
-    .video-card:hover .video-arrow {
-      color:var(--accent);
-      transform:translate(2px,-2px);
-    }
-
-    .channel-cta {
+    .channel-cta{
       padding:80px 0;
       background:var(--ink);
-      position:relative;
-      overflow:hidden;
+      text-align:center;
     }
 
-    .channel-cta::before {
-      content:'VIDEOS';
-      position:absolute;
-      top:50%;
-      left:50%;
-      transform:translate(-50%, -50%);
+    .channel-cta h2{
       font-family:'Syne', sans-serif;
       font-weight:800;
-      font-size:18vw;
-      color:rgba(255,255,255,0.02);
-      white-space:nowrap;
-      pointer-events:none;
-      letter-spacing:20px;
-    }
-
-    .channel-inner {
-      position:relative;
-      z-index:1;
-      display:grid;
-      grid-template-columns:1fr auto;
-      gap:3rem;
-      align-items:center;
-    }
-
-    .channel-inner h2 {
-      font-family:'Syne', sans-serif;
-      font-weight:800;
-      font-size:clamp(1.8rem, 3.5vw, 3rem);
+      font-size:clamp(2rem,4vw,3rem);
       color:var(--white);
-      line-height:1.1;
-      margin-bottom:0.75rem;
+      margin-bottom:1rem;
     }
 
-    .channel-inner h2 span { color:var(--accent); }
+    .channel-cta h2 span{
+      color:var(--accent);
+    }
 
-    .channel-inner p {
+    .channel-cta p{
       font-family:'Instrument Serif', serif;
       font-size:1.05rem;
       color:rgba(255,255,255,0.45);
       line-height:1.7;
-      max-width:540px;
-    }
-
-    .channel-actions {
-      display:flex;
-      flex-direction:column;
-      gap:1rem;
-      flex-shrink:0;
-    }
-
-    .btn-yt {
-      background:#ff0000;
-      color:var(--white);
-      padding:13px 26px;
-      border-radius:4px;
-      text-decoration:none;
-      font-weight:600;
-      font-size:0.9rem;
-      display:inline-flex;
-      align-items:center;
-      gap:10px;
-      transition:all 0.2s;
-      white-space:nowrap;
-    }
-
-    .btn-yt:hover {
-      background:#cc0000;
-      transform:translateY(-1px);
-    }
-
-    .btn-ghost-light {
-      background:transparent;
-      color:rgba(255,255,255,0.6);
-      padding:13px 26px;
-      border-radius:4px;
-      text-decoration:none;
-      font-weight:500;
-      font-size:0.9rem;
-      border:1px solid rgba(255,255,255,0.15);
-      transition:all 0.2s;
-      text-align:center;
-      white-space:nowrap;
-    }
-
-    .btn-ghost-light:hover {
-      border-color:rgba(255,255,255,0.4);
-      color:var(--white);
-    }
-
-    .section-cta {
-      padding:80px 0;
-      background:var(--fog);
-      border-top:1px solid var(--rule);
-      text-align:center;
-    }
-
-    .cta-inner h2 {
-      font-family:'Syne', sans-serif;
-      font-weight:800;
-      font-size:clamp(1.8rem, 3.5vw, 2.8rem);
-      color:var(--ink);
-      margin-bottom:1rem;
-    }
-
-    .cta-inner h2 span { color:var(--accent); }
-
-    .cta-inner p {
-      font-family:'Instrument Serif', serif;
-      font-size:1.05rem;
-      color:var(--muted);
-      max-width:500px;
+      max-width:700px;
       margin:0 auto 2rem;
-      line-height:1.7;
     }
 
-    .cta-actions {
-      display:flex;
-      justify-content:center;
-      gap:1rem;
-      flex-wrap:wrap;
-    }
-
-    .btn-ink {
-      background:var(--ink);
-      color:var(--white);
+    .btn-yt{
+      background:#ff0000;
+      color:white;
       padding:13px 26px;
       border-radius:4px;
       text-decoration:none;
       font-weight:600;
-      font-size:0.9rem;
-      transition:all 0.2s;
+      display:inline-block;
     }
 
-    .btn-ink:hover { background:var(--ink-soft); }
-
-    footer {
+    footer{
       background:#060b14;
-      border-top:1px solid rgba(255,255,255,0.05);
       padding:3rem 0 2rem;
     }
 
-    .footer-inner {
-      display:flex;
-      justify-content:space-between;
-      align-items:flex-start;
-      flex-wrap:wrap;
-      gap:2rem;
+    .footer-bottom{
+      margin-top:2rem;
+      padding-top:1rem;
+      border-top:1px solid rgba(255,255,255,0.08);
+      color:rgba(255,255,255,0.3);
+      font-size:0.8rem;
+      text-align:center;
     }
 
-    .footer-brand-name {
-      font-family:'Syne', sans-serif;
-      font-weight:800;
-      font-size:1.2rem;
-      color:var(--white);
-      letter-spacing:1px;
-      margin-bottom:0.4rem;
-    }
-
-    .footer-brand-name span { color:var(--accent); }
-
-    .footer-brand-tag {
-      font-size:0.78rem;
-      color:var(--muted);
-      line-height:1.5;
-      max-width:290px;
-    }
-
-    .footer-nav {
-      display:flex;
-      gap:3rem;
-      flex-wrap:wrap;
-    }
-
-    .footer-col h4 {
-      font-family:'Courier New', monospace;
-      font-size:0.65rem;
-      color:var(--muted);
-      text-transform:uppercase;
-      letter-spacing:2px;
-      margin-bottom:1rem;
-    }
-
-    .footer-col ul {
-      list-style:none;
-      display:flex;
-      flex-direction:column;
-      gap:0.5rem;
-    }
-
-    .footer-col a {
-      font-size:0.83rem;
-      color:rgba(255,255,255,0.4);
-      text-decoration:none;
-      transition:color 0.2s;
-    }
-
-    .footer-col a:hover { color:var(--white); }
-
-    .footer-bottom {
-      margin-top:3rem;
-      padding-top:1.5rem;
-      border-top:1px solid rgba(255,255,255,0.05);
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      flex-wrap:wrap;
-      gap:1rem;
-    }
-
-    .footer-copy {
-      font-size:0.75rem;
-      color:rgba(255,255,255,0.2);
-    }
-
-    .footer-legal {
-      display:flex;
-      gap:1.5rem;
-    }
-
-    .footer-legal a {
-      font-size:0.75rem;
-      color:rgba(255,255,255,0.2);
-      text-decoration:none;
-    }
-
-    .footer-legal a:hover { color:rgba(255,255,255,0.5); }
-
-    .reveal {
-      opacity:0;
-      transform:translateY(28px);
-      transition:opacity 0.65s ease, transform 0.65s ease;
-    }
-
-    .reveal.visible {
-      opacity:1;
-      transform:translateY(0);
-    }
-
-    @media(max-width:900px) {
-      .featured-grid { grid-template-columns:1fr; }
-      .videos-grid { grid-template-columns:1fr; }
-      .channel-inner { grid-template-columns:1fr; }
-      .channel-actions { flex-direction:row; flex-wrap:wrap; }
-    }
-
-    @media(max-width:600px) {
-      .nav-links { display:none; }
-      .nav-links.open {
-        display:flex;
-        flex-direction:column;
-        position:absolute;
-        top:62px;
-        left:0;
-        right:0;
-        background:rgba(10,15,26,0.98);
-        padding:1.5rem 2rem;
-        gap:1.5rem;
+    @media(max-width:900px){
+      .featured-grid{
+        grid-template-columns:1fr;
       }
 
-      .nav-toggle { display:flex; }
-      .channel-actions { flex-direction:column; }
+      .videos-grid{
+        grid-template-columns:1fr;
+      }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior:auto; }
-      .reveal { opacity:1; transform:none; transition:none; }
-      .ticker-track { animation:none; }
-    }
   </style>
 </head>
 
 <body>
 
-<nav aria-label="Primary navigation">
+<nav>
   <div class="nav-inner">
-    <a href="/" class="nav-brand">
-      <span class="nav-brand-hum">HUM</span><span class="nav-brand-ai">AI</span><span class="nav-brand-hum">N</span><span class="nav-brand-rest"> ENGINEERING</span>
-    </a>
 
-    <button class="nav-toggle" aria-label="Toggle menu" onclick="this.nextElementSibling.classList.toggle('open')">
-      <span></span><span></span><span></span>
-    </button>
+    <a href="/" class="nav-brand">
+      <span class="nav-brand-hum">HUM</span>
+      <span class="nav-brand-ai">AI</span>
+      <span class="nav-brand-hum">N</span>
+      <span class="nav-brand-rest"> ENGINEERING</span>
+    </a>
 
     <ul class="nav-links">
       <li><a href="/services/">Services</a></li>
@@ -851,312 +526,243 @@
       <li><a href="/videos/" class="active">Videos</a></li>
       <li><a href="/contact/" class="nav-contact">Get in Touch</a></li>
     </ul>
+
   </div>
 </nav>
 
 <main>
 
-  <header class="page-header">
-    <div class="page-header-stripe"></div>
-    <div class="page-header-bg"></div>
+<header class="page-header">
 
-    <div class="container">
-      <div class="page-header-inner">
-        <div class="page-eyebrow">
-          <div class="page-eyebrow-line"></div>
-          <span>Technical Video Content</span>
-        </div>
+  <div class="page-header-stripe"></div>
+  <div class="page-header-bg"></div>
 
-        <h1>Engineering, <span>explained.</span></h1>
+  <div class="container">
 
-        <p class="page-header-desc">
-          Video content from HUMAIN Engineering covering process safety, integrity, HSEQI tools, and AI-enabled engineering workflows — built for engineers who want to understand the <strong>why</strong>, not just the output.
-        </p>
+    <div class="page-header-inner">
 
-        <div class="page-header-meta">
-          <div class="meta-item">
-            <div class="meta-val">HUM<span>AI</span>N</div>
-            <div class="meta-label">Channel</div>
-          </div>
-
-          <div class="meta-item">
-            <div class="meta-val">HSEQI</div>
-            <div class="meta-label">Technical Scope</div>
-          </div>
-
-          <div class="meta-item">
-            <div class="meta-val">Free</div>
-            <div class="meta-label">Video Learning</div>
-          </div>
-        </div>
+      <div class="page-eyebrow">
+        <div class="page-eyebrow-line"></div>
+        <span>Technical Video Content</span>
       </div>
-    </div>
-  </header>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>Process Safety</span>
-      <span>Engineering Tools</span>
-      <span>Integrity Management</span>
-      <span>AI in Engineering</span>
-      <span>HSEQI Workflows</span>
-      <span>Technical Explanations</span>
-      <span>Process Safety</span>
-      <span>Engineering Tools</span>
-      <span>Integrity Management</span>
-      <span>AI in Engineering</span>
-      <span>HSEQI Workflows</span>
-      <span>Technical Explanations</span>
+      <h1>Engineering, <span>explained.</span></h1>
+
+      <p class="page-header-desc">
+        Technical process safety and engineering content from HUMAIN Engineering covering Operational Risk Assessment (ORA), LOPA, IPLs, functional safety, and practical engineering judgement for real industrial applications.
+      </p>
+
+      <div class="page-header-meta">
+
+        <div>
+          <div class="meta-val">HUM<span>AI</span>N</div>
+          <div class="meta-label">Engineering Channel</div>
+        </div>
+
+        <div>
+          <div class="meta-val">LOPA</div>
+          <div class="meta-label">Risk Understanding</div>
+        </div>
+
+        <div>
+          <div class="meta-val">ORA</div>
+          <div class="meta-label">Operational Decisions</div>
+        </div>
+
+      </div>
+
     </div>
   </div>
+</header>
 
-  <section class="filter-section">
-    <div class="container">
-      <div class="filter-row reveal">
-        <div class="filter-left">
-          <div class="section-tag">All Videos</div>
-          <h2>Watch. Learn. Apply.</h2>
-        </div>
+<div class="ticker">
+  <div class="ticker-track">
+    <span>Process Safety</span>
+    <span>Operational Risk Assessment</span>
+    <span>LOPA</span>
+    <span>Independent Protection Layers</span>
+    <span>Functional Safety</span>
+    <span>Engineering Decision Support</span>
+    <span>Process Safety</span>
+    <span>Operational Risk Assessment</span>
+    <span>LOPA</span>
+    <span>Independent Protection Layers</span>
+    <span>Functional Safety</span>
+    <span>Engineering Decision Support</span>
+  </div>
+</div>
 
-        <div class="filter-tags">
-          <button class="filter-btn active" onclick="filterVideos('all', this)">All</button>
-          <button class="filter-btn" onclick="filterVideos('process-safety', this)">Process Safety</button>
-          <button class="filter-btn" onclick="filterVideos('integrity', this)">Integrity</button>
-          <button class="filter-btn" onclick="filterVideos('ai-tools', this)">AI &amp; Tools</button>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="featured-section">
 
-  <section class="featured-section">
-    <div class="container">
-      <div class="featured-grid reveal">
-        <div class="featured-embed">
-          <iframe
-            src="https://www.youtube.com/embed/n4qok809c2I?rel=0&modestbranding=1"
-            title="Featured HUMAIN Engineering Video"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-            loading="lazy">
-          </iframe>
-        </div>
+  <div class="container">
 
-        <div class="featured-info">
-          <div class="featured-label">Featured Video</div>
+    <div class="featured-grid">
 
-          <h3>HUMAIN Engineering Technical Video</h3>
+      <div class="featured-embed">
 
-          <p>
-            A technical video from HUMAIN Engineering focused on practical engineering explanation, professional judgement, and clear methodology for real industrial use.
-          </p>
-
-          <div class="video-meta-row">
-            <span class="video-tag">Process Safety</span>
-            <span class="video-tag">Engineering</span>
-            <span class="video-tag">HSEQI</span>
-          </div>
-
-          <div style="display:flex;gap:1rem;flex-wrap:wrap;">
-            <a href="https://www.youtube.com/watch?v=n4qok809c2I" target="_blank" rel="noopener" class="btn-amber">Watch on YouTube ↗</a>
-            <a href="#all-videos" class="btn-ghost">Browse All ↓</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="videos-section" id="all-videos">
-    <div class="container">
-      <div class="videos-grid reveal">
-
-        <div class="video-card" data-category="process-safety" data-url="https://www.youtube.com/watch?v=n4qok809c2I">
-          <div class="video-thumb">
-            <iframe
-              src="https://www.youtube.com/embed/n4qok809c2I?rel=0&modestbranding=1"
-              title="HUMAIN Engineering Video 1"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-              loading="lazy">
-            </iframe>
-
-            <div class="video-thumb-overlay">
-              <div class="play-btn">
-                <svg width="18" height="18" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              </div>
-            </div>
-          </div>
-
-          <div class="video-body">
-            <div class="video-topic">Process Safety</div>
-
-            <h3>HUMAIN Engineering Video 01</h3>
-
-            <p>
-              Technical engineering content focused on practical explanation, process safety thinking, and professional engineering judgement.
-            </p>
-
-            <div class="video-footer">
-              <span class="video-dur">// Video</span>
-              <span class="video-arrow">↗</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="video-card" data-category="ai-tools" data-url="https://www.youtube.com/watch?v=d0TuMJ6uyh0">
-          <div class="video-thumb">
-            <iframe
-              src="https://www.youtube.com/embed/d0TuMJ6uyh0?rel=0&modestbranding=1"
-              title="HUMAIN Engineering Video 2"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-              loading="lazy">
-            </iframe>
-
-            <div class="video-thumb-overlay">
-              <div class="play-btn">
-                <svg width="18" height="18" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              </div>
-            </div>
-          </div>
-
-          <div class="video-body">
-            <div class="video-topic">AI &amp; Tools</div>
-
-            <h3>HUMAIN Engineering Video 02</h3>
-
-            <p>
-              Practical technical content from HUMAIN Engineering covering engineering workflows, structured thinking, and intelligent decision support.
-            </p>
-
-            <div class="video-footer">
-              <span class="video-dur">// Video</span>
-              <span class="video-arrow">↗</span>
-            </div>
-          </div>
-        </div>
+        <iframe
+          src="https://www.youtube.com/embed/n4qok809c2I?rel=0&modestbranding=1"
+          title="Featured Video"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
 
       </div>
-    </div>
-  </section>
 
-  <section class="channel-cta">
-    <div class="container">
-      <div class="channel-inner reveal">
-        <div>
-          <h2>More on <span>YouTube.</span></h2>
+      <div class="featured-info">
 
-          <p>
-            Subscribe to the HUMAIN Engineering channel for videos on process safety, integrity, HSEQI tools, environmental compliance, and AI-enabled engineering workflows.
-          </p>
-        </div>
+        <div class="featured-label">Featured Video</div>
 
-        <div class="channel-actions">
-          <a href="https://www.youtube.com/channel/UCgBnmNTxuyOKNo4Z5srN0ng" target="_blank" rel="noopener" class="btn-yt">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
-            Subscribe on YouTube
-          </a>
-
-          <a href="/contact/" class="btn-ghost-light">Suggest a Topic</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-cta">
-    <div class="container">
-      <div class="cta-inner reveal">
-        <h2>Want the <span>tools</span> too?</h2>
+        <h3>
+          Downgraded Situation RA / Operational Risk Assessment (ORA) — Worked Example
+        </h3>
 
         <p>
-          The videos explain the thinking. The tools help you apply it — practical HSEQI calculators built for real engineering decisions.
+          A realistic worked example explaining what happens when a Safety Instrumented Function is lost mid-operation, how IPL independence affects risk, and how compensatory measures are evaluated during a Downgraded Situation Risk Assessment / Operational Risk Assessment.
         </p>
 
-        <div class="cta-actions">
-          <a href="/tools/" class="btn-ink">Browse Engineering Tools →</a>
-          <a href="/insights/" class="btn-ghost">Read Insights</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="container">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <div class="footer-brand-name">
-          HUM<span>AI</span>N <span style="font-weight:400;font-size:0.85rem;color:rgba(255,255,255,0.45);letter-spacing:3px;">ENGINEERING</span>
+        <div class="video-meta-row">
+          <span class="video-tag">Process Safety</span>
+          <span class="video-tag">ORA</span>
+          <span class="video-tag">LOPA</span>
+          <span class="video-tag">Functional Safety</span>
         </div>
 
-        <div class="footer-brand-tag">
-          AI-enabled HSEQI engineering tools and consultancy, built for real industrial decisions.
-        </div>
+        <a
+          href="https://www.youtube.com/watch?v=n4qok809c2I"
+          target="_blank"
+          class="btn-amber">
+
+          Watch on YouTube ↗
+
+        </a>
+
       </div>
 
-      <div class="footer-nav">
-        <div class="footer-col">
-          <h4>Services</h4>
-          <ul>
-            <li><a href="/services/">Health &amp; Risk Support</a></li>
-            <li><a href="/services/">Safety &amp; Compliance</a></li>
-            <li><a href="/services/">Quality Assurance</a></li>
-            <li><a href="/services/">Integrity &amp; Reliability</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Company</h4>
-          <ul>
-            <li><a href="/tools/">Tools</a></li>
-            <li><a href="/insights/">Insights</a></li>
-            <li><a href="/videos/">Videos</a></li>
-            <li><a href="/contact/">Contact Us</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <div class="footer-copy">© 2026 HUMAIN Engineering. All rights reserved.</div>
-
-      <div class="footer-legal">
-        <a href="/privacy/">Privacy</a>
-        <a href="/terms/">Terms of Use</a>
-      </div>
     </div>
   </div>
+</section>
+
+<section class="videos-section">
+
+  <div class="container">
+
+    <div class="videos-grid">
+
+      <div
+        class="video-card"
+        onclick="window.open('https://www.youtube.com/watch?v=n4qok809c2I','_blank')">
+
+        <div class="video-thumb">
+
+          <iframe
+            src="https://www.youtube.com/embed/n4qok809c2I?rel=0&modestbranding=1"
+            title="Video 1"
+            loading="lazy">
+          </iframe>
+
+        </div>
+
+        <div class="video-body">
+
+          <div class="video-topic">
+            Process Safety / ORA
+          </div>
+
+          <h3>
+            Downgraded Situation RA / Operational Risk Assessment (ORA) — Worked Example
+          </h3>
+
+          <p>
+            Worked example covering loss of a SIL 2 function on a High-Pressure Separator, HAZOP and LOPA review, IPL independence, and compensatory risk reduction measures.
+          </p>
+
+          <div class="video-footer">
+            <span class="video-dur">// Worked Example</span>
+            <span>↗</span>
+          </div>
+
+        </div>
+      </div>
+
+      <div
+        class="video-card"
+        onclick="window.open('https://www.youtube.com/watch?v=d0TuMJ6uyh0','_blank')">
+
+        <div class="video-thumb">
+
+          <iframe
+            src="https://www.youtube.com/embed/d0TuMJ6uyh0?rel=0&modestbranding=1"
+            title="Video 2"
+            loading="lazy">
+          </iframe>
+
+        </div>
+
+        <div class="video-body">
+
+          <div class="video-topic">
+            LOPA / IPLs
+          </div>
+
+          <h3>
+            Why Won't the Risk Drop to Green? The Difference Between Safeguards and IPLs
+          </h3>
+
+          <p>
+            Explanation of why safeguards such as training, procedures, alarms, and Fire &amp; Gas systems may not reduce calculated risk in LOPA unless they satisfy IPL requirements.
+          </p>
+
+          <div class="video-footer">
+            <span class="video-dur">// Technical Explanation</span>
+            <span>↗</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="channel-cta">
+
+  <div class="container">
+
+    <h2>
+      More on <span>YouTube.</span>
+    </h2>
+
+    <p>
+      Subscribe to HUMAIN Engineering for technical engineering videos covering process safety, LOPA, ORA, SIL, IPLs, and practical engineering decision-making.
+    </p>
+
+    <a
+      href="https://www.youtube.com/channel/UCgBnmNTxuyOKNo4Z5srN0ng"
+      target="_blank"
+      class="btn-yt">
+
+      Subscribe on YouTube
+
+    </a>
+
+  </div>
+
+</section>
+
+<footer>
+
+  <div class="container">
+
+    <div class="footer-bottom">
+      © 2026 HUMAIN Engineering. All rights reserved.
+    </div>
+
+  </div>
+
 </footer>
 
-<script>
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) e.target.classList.add('visible');
-    });
-  }, { threshold: 0.08 });
-
-  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-  document.querySelectorAll('.video-card').forEach(card => {
-    card.addEventListener('click', () => {
-      const url = card.getAttribute('data-url');
-      if (url) window.open(url, '_blank');
-    });
-  });
-
-  function filterVideos(category, btn) {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-
-    document.querySelectorAll('.video-card').forEach(card => {
-      if (category === 'all' || card.dataset.category === category) {
-        card.style.display = 'flex';
-      } else {
-        card.style.display = 'none';
-      }
-    });
-  }
-</script>
+</main>
 
 </body>
 </html>
