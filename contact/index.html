@@ -5,25 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Contact — HUMAIN Engineering</title>
   <meta name="description" content="Get in touch with HUMAIN Engineering for process safety, functional safety and HSE consultancy."/>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink:#0a0f1a; --ink-soft:#1c2333; --steel:#2d3a52;
-      --fog:#f2f4f7; --white:#ffffff; --rule:#dde2eb;
-      --accent:#c8861a; --accent2:#1a6fc8; --muted:#6b7a96; --live:#1a9e6f;
+      --ink:#182D39; --ink-soft:#203B4C; --steel:#254B62;
+      --fog:#F2F0EA; --white:#ffffff; --rule:#DEE4E4;
+      --accent:#8B4B30; --accent2:#254B62; --muted:#576873; --live:#1a9e6f;
     }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
     html{scroll-behavior:smooth;}
-    body{font-family:'Instrument Sans',sans-serif;background:var(--white);color:var(--ink);overflow-x:hidden;}
+    body{font-family:'Source Sans 3',sans-serif;background:var(--white);color:var(--ink);overflow-x:hidden;}
     .container{max-width:1140px;margin:0 auto;padding:0 2rem;}
 
     nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(10,15,26,0.96);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,0.07);}
     .nav-inner{max-width:1140px;margin:0 auto;padding:0 2rem;height:62px;display:flex;align-items:center;justify-content:space-between;}
     .nav-brand{display:flex;align-items:baseline;text-decoration:none;}
-    .nav-brand-hum{font-family:'Syne',sans-serif;font-weight:800;font-size:1.35rem;color:var(--white);letter-spacing:1px;}
-    .nav-brand-ai{font-family:'Syne',sans-serif;font-weight:800;font-size:1.35rem;color:var(--accent);letter-spacing:1px;}
-    .nav-brand-rest{font-family:'Syne',sans-serif;font-weight:400;font-size:0.9rem;color:rgba(255,255,255,0.5);letter-spacing:4px;margin-left:4px;}
+    .nav-brand-hum{font-family:'Source Serif 4',sans-serif;font-weight:800;font-size:1.35rem;color:var(--white);letter-spacing:1px;}
+    .nav-brand-ai{font-family:'Source Serif 4',sans-serif;font-weight:800;font-size:1.35rem;color:var(--accent);letter-spacing:1px;}
+    .nav-brand-rest{font-family:'Source Serif 4',sans-serif;font-weight:400;font-size:0.9rem;color:rgba(255,255,255,0.5);letter-spacing:4px;margin-left:4px;}
     .nav-links{display:flex;align-items:center;gap:2.5rem;list-style:none;}
     .nav-links a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem;font-weight:500;transition:color 0.2s;}
     .nav-links a:hover,.nav-links a.active{color:var(--white);}
@@ -36,16 +34,16 @@
     .page-hero-inner{position:relative;z-index:1;}
     .section-tag{font-family:'Courier New',monospace;font-size:0.7rem;color:var(--accent);text-transform:uppercase;letter-spacing:3px;margin-bottom:1.25rem;display:flex;align-items:center;gap:10px;}
     .section-tag::before{content:'';width:20px;height:1px;background:var(--accent);}
-    .page-hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.5rem,5vw,4.5rem);color:var(--white);line-height:1.0;letter-spacing:-0.5px;margin-bottom:1.5rem;max-width:700px;}
-    .page-hero p{font-family:'Instrument Serif',serif;font-size:1.15rem;color:rgba(255,255,255,0.5);max-width:560px;line-height:1.75;}
+    .page-hero h1{font-family:'Source Serif 4',sans-serif;font-weight:800;font-size:clamp(2.5rem,5vw,4.5rem);color:var(--white);line-height:1.0;letter-spacing:-0.5px;margin-bottom:1.5rem;max-width:700px;}
+    .page-hero p{font-family:'Source Serif 4',serif;font-size:1.15rem;color:rgba(255,255,255,0.5);max-width:560px;line-height:1.75;}
 
     /* CONTACT SECTION */
     .section-contact{padding:100px 0;background:var(--fog);}
     .contact-grid{display:grid;grid-template-columns:2fr 3fr;gap:80px;align-items:start;}
 
     .contact-info{}
-    .contact-info h2{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(1.6rem,2.5vw,2.2rem);color:var(--ink);line-height:1.15;margin-bottom:1rem;}
-    .contact-info p{font-family:'Instrument Serif',serif;font-size:1rem;color:var(--muted);line-height:1.8;margin-bottom:2rem;}
+    .contact-info h2{font-family:'Source Serif 4',sans-serif;font-weight:700;font-size:clamp(1.6rem,2.5vw,2.2rem);color:var(--ink);line-height:1.15;margin-bottom:1rem;}
+    .contact-info p{font-family:'Source Serif 4',serif;font-size:1rem;color:var(--muted);line-height:1.8;margin-bottom:2rem;}
     .contact-info p strong{color:var(--ink);font-style:italic;}
 
     .contact-details{display:flex;flex-direction:column;gap:1.5rem;margin-bottom:2.5rem;}
@@ -71,7 +69,7 @@
     .form-group select,
     .form-group textarea{
       width:100%;border:1px solid var(--rule);background:var(--fog);
-      padding:12px 14px;font-family:'Instrument Sans',sans-serif;
+      padding:12px 14px;font-family:'Source Sans 3',sans-serif;
       font-size:0.9rem;color:var(--ink);border-radius:0;outline:none;
       transition:border-color 0.2s,background 0.2s;
       appearance:none;
@@ -84,13 +82,13 @@
 
     .form-note{font-size:0.78rem;color:var(--muted);line-height:1.6;margin-bottom:1.5rem;font-style:italic;}
 
-    .btn-submit{width:100%;background:var(--ink);color:var(--white);border:none;padding:15px;font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.5px;cursor:pointer;transition:background 0.2s;text-transform:uppercase;}
+    .btn-submit{width:100%;background:var(--ink);color:var(--white);border:none;padding:15px;font-family:'Source Serif 4',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.5px;cursor:pointer;transition:background 0.2s;text-transform:uppercase;}
     .btn-submit:hover{background:var(--accent);}
     .btn-submit:disabled{background:var(--muted);cursor:not-allowed;}
 
     .form-success{display:none;text-align:center;padding:3rem 2rem;}
     .form-success-icon{font-size:2.5rem;margin-bottom:1rem;}
-    .form-success h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1.4rem;color:var(--ink);margin-bottom:0.5rem;}
+    .form-success h3{font-family:'Source Serif 4',sans-serif;font-weight:700;font-size:1.4rem;color:var(--ink);margin-bottom:0.5rem;}
     .form-success p{font-size:0.9rem;color:var(--muted);line-height:1.6;}
 
     /* WHAT TO EXPECT */
@@ -98,13 +96,13 @@
     .expect-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
     .expect-card{padding:2rem;border:1px solid var(--rule);transition:box-shadow 0.2s;}
     .expect-card:hover{box-shadow:0 4px 20px rgba(0,0,0,0.06);}
-    .expect-num{font-family:'Syne',sans-serif;font-weight:800;font-size:2.5rem;color:rgba(200,134,26,0.15);line-height:1;margin-bottom:0.75rem;}
-    .expect-card h3{font-family:'Syne',sans-serif;font-weight:600;font-size:0.95rem;color:var(--ink);margin-bottom:0.5rem;}
+    .expect-num{font-family:'Source Serif 4',sans-serif;font-weight:800;font-size:2.5rem;color:rgba(200,134,26,0.15);line-height:1;margin-bottom:0.75rem;}
+    .expect-card h3{font-family:'Source Serif 4',sans-serif;font-weight:600;font-size:0.95rem;color:var(--ink);margin-bottom:0.5rem;}
     .expect-card p{font-size:0.83rem;color:var(--muted);line-height:1.65;}
 
-    footer{background:#060b14;border-top:1px solid rgba(255,255,255,0.05);padding:3rem 0 2rem;}
+    footer{background:#203B4C;border-top:1px solid rgba(255,255,255,0.05);padding:3rem 0 2rem;}
     .footer-inner{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:2rem;}
-    .footer-brand-name{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;color:var(--white);letter-spacing:1px;margin-bottom:0.4rem;}
+    .footer-brand-name{font-family:'Source Serif 4',sans-serif;font-weight:800;font-size:1.2rem;color:var(--white);letter-spacing:1px;margin-bottom:0.4rem;}
     .footer-brand-name span{color:var(--accent);}
     .footer-brand-tag{font-size:0.78rem;color:var(--muted);max-width:260px;line-height:1.5;}
     .footer-nav{display:flex;gap:3rem;flex-wrap:wrap;}
@@ -125,24 +123,13 @@
       .nav-links{display:none;}
     }
   </style>
+<link rel="stylesheet" href="/brand.css">
 </head>
 <body>
 
-<nav>
-  <div class="nav-inner">
-    <a href="/" class="nav-brand">
-      <span class="nav-brand-hum">HUM</span><span class="nav-brand-ai">AI</span><span class="nav-brand-hum">N</span><span class="nav-brand-rest"> ENGINEERING
-    </a>
-    <ul class="nav-links">
-  <li><a href="/">Home</a></li>
-  <li><a href="/services/">Services</a></li>
-  <li><a href="/tools/" class="active">Tools</a></li>
-  <li><a href="/insights/">Insights</a></li>
-  <li><a href="/videos/">Videos</a></li>
-  <li><a href="/contact/" class="nav-contact">Get in Touch</a></li>
-    </ul>
-  </div>
-</nav>
+<a class="skip-link" href="#main-content">Skip to content</a><nav class="brand-nav" aria-label="Primary"><div class="brand-inner"><a class="wordmark" href="/">HumAIn <span>Engineering</span></a><div class="brand-links"><a href="/">Home</a><a href="/services/">Services</a><a href="/tools/">Tools</a><a href="/insights/">Insights</a><a href="/videos/">Videos</a><a href="/contact/" aria-current="page">Contact</a></div></div></nav>
+<main id="main-content">
+
 
 <section class="page-hero">
   <div class="page-hero-bg"></div>
@@ -206,22 +193,22 @@
               onsubmit="handleSubmit(event)">
           <div class="form-row">
             <div class="form-group">
-              <label>Your Name *</label>
-              <input type="text" name="name" placeholder="Full name" required/>
+              <label for="field-name">Your Name *</label>
+              <input id="field-name" type="text" name="name" placeholder="Full name" required/>
             </div>
             <div class="form-group">
-              <label>Work Email *</label>
-              <input type="email" name="email" placeholder="you@company.com" required/>
+              <label for="field-email">Work Email *</label>
+              <input id="field-email" type="email" name="email" placeholder="you@company.com" required/>
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label>Company / Organisation</label>
-              <input type="text" name="company" placeholder="Your company name"/>
+              <label for="field-company">Company / Organisation</label>
+              <input id="field-company" type="text" name="company" placeholder="Your company name"/>
             </div>
             <div class="form-group">
-              <label>Industry Sector</label>
-              <select name="industry">
+              <label for="field-industry">Industry Sector</label>
+              <select id="field-industry" name="industry">
                 <option value="" disabled selected>Select sector</option>
                 <option>Oil &amp; Gas — Upstream</option>
                 <option>Refining &amp; Petrochemicals</option>
@@ -234,8 +221,8 @@
             </div>
           </div>
           <div class="form-group">
-            <label>Service Area *</label>
-            <select name="service" required>
+            <label for="field-service">Service Area *</label>
+            <select id="field-service" name="service" required>
               <option value="" disabled selected>What do you need help with?</option>
               <option>Process Safety &amp; COMAH</option>
               <option>Functional Safety — IEC 61511</option>
@@ -247,8 +234,8 @@
             </select>
           </div>
           <div class="form-group">
-            <label>Tell us about your project *</label>
-            <textarea name="message" placeholder="Describe your engineering challenge, the regulatory context, timeline, and any specific deliverables you need..." required></textarea>
+            <label for="field-message">Tell us about your project *</label>
+            <textarea id="field-message" name="message" placeholder="Describe the scope and timing. Do not include confidential plant information." required></textarea>
           </div>
           <!-- Formspree spam protection -->
           <input type="text" name="_gotcha" style="display:none"/>
@@ -292,37 +279,8 @@
   </div>
 </section>
 
-<footer>
-  <div class="container">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <div class="footer-brand-name">HUM<span>AI</span>N<span style="font-weight:400;font-size:0.85rem;color:rgba(255,255,255,0.45);letter-spacing:3px;"> ENGINEERING</span></div>
-        <div class="footer-brand-tag">AI-powered process safety tools and consultancy. Built on real incident experience.</div>
-      </div>
-      <div class="footer-nav">
-        <div class="footer-col">
-          <h4>Services</h4>
-          <ul>
-            <li><a href="/services/">Process Safety</a></li>
-            <li><a href="/services/">Functional Safety</a></li>
-            <li><a href="/services/">HSE Compliance</a></li>
-            <li><a href="/services/">Integrity Management</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Company</h4>
-          <ul>
-            <li><a href="/insights/">Insights</a></li>
-            <li><a href="/contact/">Contact Us</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="footer-copy">© 2026 HUMAIN Engineering. All rights reserved.</div>
-    </div>
-  </div>
-</footer>
+</main>
+<footer class="brand-footer"><div class="brand-inner"><strong>HumAIn Engineering</strong><span>Process safety · Functional safety</span><a href="/contact/">Contact</a></div></footer>
 
 <script>
   const obs = new IntersectionObserver(entries => {

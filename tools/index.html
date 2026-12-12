@@ -4,29 +4,27 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Engineering Tools — HUMAIN Engineering</title>
-  <meta name="description" content="Free process safety and engineering calculation tools. ALARP/CBA, Pneumatic Pressure Test stored energy, and more — AI-generated, engineer-validated."/>
+  <meta name="description" content="Free process safety and engineering calculation tools. ALARP/CBA, Pneumatic Pressure Test stored energy, and more . "/>
   
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   
   <style>
     /* EXACT STYLES FROM INDEX.HTML */
     :root {
-      --ink:       #0a0f1a;
-      --ink-soft:  #1c2333;
-      --steel:     #2d3a52;
-      --fog:       #f2f4f7;
+      --ink:       #182D39;
+      --ink-soft:  #203B4C;
+      --steel:     #254B62;
+      --fog:       #F2F0EA;
       --white:     #ffffff;
-      --rule:      #dde2eb;
-      --accent:    #c8861a;
-      --accent2:   #1a6fc8;
-      --muted:     #6b7a96;
+      --rule:      #DEE4E4;
+      --accent:    #8B4B30;
+      --accent2:   #254B62;
+      --muted:     #576873;
       --live:      #1a9e6f;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; font-size: 16px; }
-    body { font-family: 'Instrument Sans', sans-serif; background: var(--white); color: var(--ink); overflow-x: hidden; }
+    body { font-family: 'Source Sans 3', sans-serif; background: var(--white); color: var(--ink); overflow-x: hidden; }
     .container { max-width: 1140px; margin: 0 auto; padding: 0 2rem; }
 
     /* NAV REPLICA */
@@ -37,9 +35,9 @@
     }
     .nav-inner { max-width: 1140px; margin: 0 auto; padding: 0 2rem; height: 62px; display: flex; align-items: center; justify-content: space-between; }
     .nav-brand { display: flex; align-items: baseline; text-decoration: none; }
-    .nav-brand-hum { font-family:'Syne',sans-serif; font-weight:800; font-size:1.35rem; color:var(--white); letter-spacing:1px; }
-    .nav-brand-ai { font-family:'Syne',sans-serif; font-weight:800; font-size:1.35rem; color:var(--accent); letter-spacing:1px; }
-    .nav-brand-rest { font-family:'Syne',sans-serif; font-weight:400; font-size:0.9rem; color:rgba(255,255,255,0.5); letter-spacing:4px; margin-left:4px; }
+    .nav-brand-hum { font-family:'Source Serif 4',sans-serif; font-weight:800; font-size:1.35rem; color:var(--white); letter-spacing:1px; }
+    .nav-brand-ai { font-family:'Source Serif 4',sans-serif; font-weight:800; font-size:1.35rem; color:var(--accent); letter-spacing:1px; }
+    .nav-brand-rest { font-family:'Source Serif 4',sans-serif; font-weight:400; font-size:0.9rem; color:rgba(255,255,255,0.5); letter-spacing:4px; margin-left:4px; }
     
     .nav-links { display:flex; gap:2.5rem; list-style:none; align-items: center; }
     .nav-links a { color:rgba(255,255,255,0.6); text-decoration:none; font-size:0.85rem; font-weight:500; }
@@ -59,8 +57,8 @@
       background: repeating-linear-gradient(90deg, var(--accent) 0px, var(--accent) 40px, var(--ink) 40px, var(--ink) 80px);
     }
     .hero-content { position: relative; z-index: 2; }
-    .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; margin-bottom: 1.5rem; line-height: 1.1; }
-    .hero p { font-family: 'Instrument Serif', serif; font-size: 1.5rem; color: rgba(255,255,255,0.6); max-width: 600px; }
+    .hero h1 { font-family: 'Source Serif 4', sans-serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; margin-bottom: 1.5rem; line-height: 1.1; }
+    .hero p { font-family: 'Source Serif 4', serif; font-size: 1.5rem; color: rgba(255,255,255,0.6); max-width: 600px; }
 
     /* TOOLS LIST (MATCHING THE FEATURED TOOLS GRID STYLE) */
     .tools-section { padding: 80px 0; }
@@ -80,57 +78,43 @@
     .tool-row:last-child { border-bottom: none; }
     .tool-row:hover { background: var(--fog); }
     .tool-row-num { font-family: 'Courier New', monospace; font-size: 0.8rem; color: var(--muted); }
-    .tool-row-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.25rem; margin-bottom: 6px; }
+    .tool-row-title { font-family: 'Source Serif 4', sans-serif; font-weight: 700; font-size: 1.25rem; margin-bottom: 6px; }
     .tool-row-desc { color: var(--muted); font-size: 0.95rem; }
     .tool-arrow { font-size: 1.5rem; color: var(--rule); transition: 0.2s; }
     .tool-row:hover .tool-arrow { color: var(--accent); transform: translateX(5px); }
 
     /* FOOTER (UPDATED LOGO WEIGHT) */
-    footer { background: #060b14; color: var(--white); padding: 80px 0 40px; margin-top: 100px; }
+    footer { background: #203B4C; color: var(--white); padding: 80px 0 40px; margin-top: 100px; }
     .footer-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; margin-bottom: 60px; }
     
     /* Footer Logo: Bold "ENGINEERING" as requested */
-    .footer-brand-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem; letter-spacing: 1px; }
+    .footer-brand-name { font-family: 'Source Serif 4', sans-serif; font-weight: 800; font-size: 1.3rem; letter-spacing: 1px; }
     .footer-brand-name span { color: var(--accent); }
     .footer-brand-name .bold-eng { color: var(--white); margin-left: 5px; }
 
     .footer-nav { display: flex; gap: 80px; }
-    .footer-col h4 { font-family: 'Syne', sans-serif; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 24px; color: var(--accent); }
+    .footer-col h4 { font-family: 'Source Serif 4', sans-serif; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 24px; color: var(--accent); }
     .footer-col ul { list-style: none; }
     .footer-col li { margin-bottom: 12px; }
     .footer-col a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.9rem; }
     .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; display: flex; justify-content: space-between; font-size: 0.8rem; opacity: 0.5; }
   </style>
+<link rel="stylesheet" href="/brand.css">
 </head>
 <body>
 
-<nav>
-  <div class="nav-inner">
-    <a href="/" class="nav-brand">
-      <span class="nav-brand-hum">HUM</span><span class="nav-brand-ai">AI</span><span class="nav-brand-hum">N</span>
-      <span class="nav-brand-rest">ENGINEERING</span>
-    </a>
-    <ul class="nav-links">
-  <li><a href="/">Home</a></li>
-  <li><a href="/services/">Services</a></li>
-  <li><a href="/tools/" class="active">Tools</a></li>
-  <li><a href="/insights/">Insights</a></li>
-  <li><a href="/videos/">Videos</a></li>
-  <li><a href="/contact/" class="nav-contact">Get in Touch</a></li>
-    </ul>
-  </div>
-</nav>
+<a class="skip-link" href="#main-content">Skip to content</a><nav class="brand-nav" aria-label="Primary"><div class="brand-inner"><a class="wordmark" href="/">HumAIn <span>Engineering</span></a><div class="brand-links"><a href="/">Home</a><a href="/services/">Services</a><a href="/tools/" aria-current="page">Tools</a><a href="/insights/">Insights</a><a href="/videos/">Videos</a><a href="/contact/">Contact</a></div></div></nav>
 
 <section class="hero">
   <div class="hero-bg"></div>
   <div class="hero-stripe"></div>
   <div class="container hero-content">
     <h1>Engineering <span style="color:var(--accent)">Tools</span></h1>
-    <p>AI-enabled, engineer-validated calculation tools for process safety, mechanical integrity, and regulatory compliance.</p>
+    <p>Calculation and documentation tools for process safety, mechanical integrity, and regulatory compliance.</p>
   </div>
 </section>
 
-<main class="container tools-section">
+<main id="main-content" class="container tools-section">
   <div class="filter-bar">
     <button class="filter-btn active" onclick="filter('all', this)">All Tools</button>
     <button class="filter-btn" onclick="filter('safety', this)">Process Safety</button>
@@ -167,38 +151,7 @@
   </div>
 </main>
 
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="footer-brand-name">HUM<span>AI</span>N <span class="bold-eng">ENGINEERING</span></div>
-        <div style="color: rgba(255,255,255,0.5); font-size: 0.9rem; margin-top: 12px;">AI-enabled HSEQI tools and consultancy.</div>
-      </div>
-      <div class="footer-nav">
-        <div class="footer-col">
-          <h4>Services</h4>
-          <ul>
-            <li><a href="/services/">Health & Risk</a></li>
-            <li><a href="/services/">Safety & Compliance</a></li>
-            <li><a href="/services/">Quality Assurance</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Company</h4>
-          <ul>
-            <li><a href="/tools/">Tools</a></li>
-            <li><a href="/insights/">Insights</a></li>
-            <li><a href="/contact/">Contact Us</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div>© 2026 HUMAIN Engineering. All rights reserved.</div>
-      <div><a href="/privacy/" style="color:inherit; text-decoration:none;">Privacy</a></div>
-    </div>
-  </div>
-</footer>
+<footer class="brand-footer"><div class="brand-inner"><strong>HumAIn Engineering</strong><span>Process safety · Functional safety</span><a href="/contact/">Contact</a></div></footer>
 
 <script>
 function filter(cat, btn) {

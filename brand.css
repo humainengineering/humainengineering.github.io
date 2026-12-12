@@ -1,0 +1,85 @@
+@font-face {font-family:'Source Sans 3'; src:url('/assets/fonts/source-sans-3.woff2') format('woff2'); font-style:normal; font-weight:200 900; font-display:swap}
+@font-face {font-family:'Source Serif 4'; src:url('/assets/fonts/source-serif-4.woff2') format('woff2'); font-style:normal; font-weight:200 900; font-display:swap}
+:root {
+  --mineral: #254B62; --warm: #F8F7F3; --rust: #8B4B30;
+  --ink: #182D39; --ink-soft: #203B4C; --steel: var(--mineral);
+  --accent: var(--rust); --accent2: var(--mineral);
+  --fog: #F2F0EA; --rule: #DEE4E4; --muted: #51616A;
+  --body-font: 'Source Sans 3', system-ui, sans-serif;
+  --heading-font: 'Source Serif 4', Georgia, serif;
+}
+*, *::before, *::after {box-sizing:border-box}
+body {margin:0; background:var(--warm); color:var(--ink); font-family:var(--body-font)}
+h1,h2,h3 {font-family:var(--heading-font)!important; letter-spacing:normal !important}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,iframe:focus-visible {outline:3px solid #8B4B30; outline-offset:4px}
+.brand-nav a:focus-visible,.brand-footer a:focus-visible {outline-color:white}
+.skip-link {position:fixed; top:0; left:1rem; padding:.65rem 1rem; transform:translateY(-125%); z-index:999; background:#fff; color:var(--ink)}
+.skip-link:focus {transform:translateY(.5rem)}
+.brand-inner {max-width:70rem; margin-inline:auto; padding-inline:clamp(1.15rem,4.5vw,3rem)}
+nav.brand-nav {position:relative; inset:auto; background:var(--mineral); border:0; box-shadow:none; backdrop-filter:none}
+.brand-nav .brand-inner {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.35rem 1.5rem; padding-block:.8rem}
+.wordmark {color:#fff; text-decoration:none; font:700 1.5rem var(--heading-font)}
+.wordmark span {font:500 .9rem var(--body-font); margin-left:.2rem}
+.brand-links {display:flex; flex-wrap:wrap; gap:.1rem .35rem}
+.brand-links a {color:#fff; text-decoration:none; padding:.35rem .58rem; border-radius:.25rem; line-height:1.5}
+.brand-links a:hover,.brand-links a[aria-current] {background:#ffffff24; text-decoration:underline; text-underline-offset:.22em}
+footer.brand-footer {background:var(--mineral); color:white; padding:1.65rem 0; border:none; text-align:left; font-family:var(--body-font)}
+.brand-footer .brand-inner {display:flex; flex-wrap:wrap; align-items:center; gap:.65rem 1.3rem}
+.brand-footer a {color:#fff; margin-left:auto}
+.brand-home {font-size:1.08rem;line-height:1.55}
+.brand-hero {background:var(--warm); border-bottom:1px solid var(--rule); padding:clamp(2.8rem,8vw,6.7rem) 0}
+.brand-home h1,.brand-band h2 {line-height:1.07; font-weight:600; margin:.35em 0; overflow-wrap:anywhere}
+.brand-home h1 {font-size:clamp(2.6rem,6.5vw,5.1rem);max-width:15ch}
+.brand-band h2 {font-size:clamp(1.8rem,4vw,3.1rem);max-width:28ch}
+.brand-kicker {color:var(--rust); margin:0; font-weight:700; text-transform:uppercase; letter-spacing:.12em; font-size:.83rem}
+.brand-lead {max-width:48ch; font-size:clamp(1.12rem,2.5vw,1.38rem)}
+.brand-actions {display:flex; flex-wrap:wrap; gap:.7rem}
+.brand-button {display:inline-block; padding:.68rem 1.05rem; border:1px solid var(--mineral); color:white; background:var(--mineral); text-decoration:none; border-radius:.3rem; font-weight:650}
+.brand-button.secondary {color:var(--mineral);background:transparent}
+.brand-button:hover {text-decoration:underline}
+.brand-band {padding:clamp(2.5rem,6vw,4.6rem) 0}
+.brand-tint {background:#EBF1F2}
+.brand-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.8rem}
+.brand-card {display:flex; flex-direction:column; color:var(--ink); text-decoration:none; border:1px solid var(--rule); background:#fff; border-radius:.55rem; padding:1.1rem}
+.brand-card:hover {border-color:var(--mineral)}
+.brand-card h3 {font-size:1.35rem;line-height:1.16;margin:0}
+.brand-card span,.brand-band a:not(.brand-button):not(.brand-card) {color:var(--mineral);font-weight:700}
+.brand-card span {margin-top:auto}
+.brand-note {font-size:.95rem;max-width:65ch}
+.brand-split {display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3.2rem);align-items:center}
+.brand-video iframe {width:100%; aspect-ratio:16/9; border:0;background:#183343;border-radius:.5rem}
+.video-thumb iframe {pointer-events:auto!important}
+.video-footer a {color:var(--mineral);font-weight:700}
+main .reveal {opacity:1!important; transform:none!important}
+main .page-hero {margin-top:0}
+@media (max-width:680px) {
+  .brand-grid,.brand-split {grid-template-columns:1fr}
+  .brand-nav .brand-inner {display:block}
+  .brand-links {margin-top:.35rem;margin-left:-.35rem}
+  .brand-links a {padding-inline:.4rem}
+}
+@media (prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+  *,*::before,*::after {animation:none!important;transition:none!important}
+}
+main .page-hero,main .page-header,body:not(.brand-home) main .hero {
+  background:var(--warm); color:var(--ink);
+  border-bottom:1px solid var(--rule); padding:clamp(2.8rem,7vw,5.1rem) 0;
+}
+main .page-hero h1,main .page-header h1,body:not(.brand-home) main .hero h1 {color:var(--ink);font-weight:600}
+main .page-hero p,main .page-header p,body:not(.brand-home) main .hero p {color:var(--ink-soft);font-family:var(--body-font)}
+main .hero-stripe {display:none}
+main .btn-amber,main .btn-submit {background:var(--mineral);color:white;font-family:var(--body-font)}
+main .btn-amber:hover,main .btn-submit:hover {background:#203B4C;color:white;box-shadow:none}
+.brand-nav + main {min-height:50vh}
+.brand-footer {margin-top:0}
+.brand-footer a {color:white;text-decoration:underline}
+body:not(.brand-home) .brand-band .brand-inner {display:block}
+.brand-hero-grid {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.72fr);gap:clamp(1.5rem,5vw,4.5rem);align-items:end}
+.brand-home h1 {font-size:clamp(2.55rem,5.3vw,4.6rem);max-width:17ch}
+.brand-brief {border-left:2px solid var(--mineral);padding:1.1rem 0 1.1rem 1.25rem}
+.brand-brief dl {margin:.7rem 0 0}
+.brand-brief dt {font-weight:700}
+.brand-brief dd {margin:0 0 .65rem;color:var(--muted)}
+.brand-brief dd:last-child {margin-bottom:0}
+@media (max-width:760px) {.brand-hero-grid {grid-template-columns:1fr}.brand-brief {max-width:35rem}}
