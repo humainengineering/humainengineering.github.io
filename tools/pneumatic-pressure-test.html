@@ -409,18 +409,19 @@ select option{background:#131820;}
 @media print{.site-nav{display:none!important;}}
 
 </style>
+<link rel="stylesheet" href="/brand.css" media="screen">
+<link rel="stylesheet" href="/tools/calculator-theme.css">
 </head>
-<body>
+<body class="calculator">
 
-<nav class="site-nav">
-  <a href="/" class="site-nav-brand">
-    <span class="snb-hum">HUM</span><span class="snb-ai">AI</span><span class="snb-hum">N</span><span class="snb-eng">ENGINEERING</span>
-  </a>
+<nav class="site-nav" aria-label="Primary">
+  <a href="/" class="site-nav-brand">HumAIn <small>Engineering</small></a>
   <ul class="site-nav-links">
     <li><a href="/">Home</a></li>
     <li><a href="/services/">Services</a></li>
-    <li><a href="/tools/" class="active">Tools</a></li>
+    <li><a href="/tools/" class="active" aria-current="true">Tools</a></li>
     <li><a href="/insights/">Insights</a></li>
+    <li><a href="/videos/">Videos</a></li>
     <li><a href="/contact/" class="snl-cta">Get in Touch</a></li>
   </ul>
 </nav>

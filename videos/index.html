@@ -8,21 +8,19 @@
 
 <meta name="description" content="Technical engineering videos from HUMAIN Engineering covering process safety, LOPA, ORA, SIL, IPLs, PFD, and engineering decision support."/>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
 <style>
 
 :root{
-  --ink:#0a0f1a;
-  --ink-soft:#1c2333;
-  --steel:#2d3a52;
-  --fog:#f2f4f7;
+  --ink:#182D39;
+  --ink-soft:#203B4C;
+  --steel:#254B62;
+  --fog:#F2F0EA;
   --white:#ffffff;
-  --rule:#dde2eb;
-  --accent:#c8861a;
-  --accent2:#1a6fc8;
-  --muted:#6b7a96;
+  --rule:#DEE4E4;
+  --accent:#8B4B30;
+  --accent2:#254B62;
+  --muted:#576873;
 }
 
 *, *::before, *::after{
@@ -36,7 +34,7 @@ html{
 }
 
 body{
-  font-family:'Instrument Sans', sans-serif;
+  font-family:'Source Sans 3', sans-serif;
   background:var(--white);
   color:var(--ink);
   overflow-x:hidden;
@@ -76,21 +74,21 @@ nav{
 }
 
 .nav-brand-hum{
-  font-family:'Syne',sans-serif;
+  font-family:'Source Serif 4',sans-serif;
   font-weight:800;
   font-size:1.35rem;
   color:var(--white);
 }
 
 .nav-brand-ai{
-  font-family:'Syne',sans-serif;
+  font-family:'Source Serif 4',sans-serif;
   font-weight:800;
   font-size:1.35rem;
   color:var(--accent);
 }
 
 .nav-brand-rest{
-  font-family:'Syne',sans-serif;
+  font-family:'Source Serif 4',sans-serif;
   font-size:0.9rem;
   color:rgba(255,255,255,0.5);
   letter-spacing:4px;
@@ -145,7 +143,7 @@ nav{
 }
 
 .page-header h1{
-  font-family:'Syne',sans-serif;
+  font-family:'Source Serif 4',sans-serif;
   font-weight:800;
   font-size:clamp(2.4rem,5vw,4rem);
   color:var(--white);
@@ -157,7 +155,7 @@ nav{
 }
 
 .page-header p{
-  font-family:'Instrument Serif', serif;
+  font-family:'Source Serif 4', serif;
   font-size:1.15rem;
   line-height:1.8;
   color:rgba(255,255,255,0.55);
@@ -204,7 +202,7 @@ nav{
 }
 
 .section-title h2{
-  font-family:'Syne',sans-serif;
+  font-family:'Source Serif 4',sans-serif;
   font-size:2.5rem;
   margin-bottom:1rem;
 }
@@ -261,7 +259,7 @@ nav{
 }
 
 .video-body h3{
-  font-family:'Syne',sans-serif;
+  font-family:'Source Serif 4',sans-serif;
   font-size:1rem;
   line-height:1.4;
   margin-bottom:0.8rem;
@@ -295,7 +293,7 @@ nav{
 }
 
 .channel-cta h2{
-  font-family:'Syne',sans-serif;
+  font-family:'Source Serif 4',sans-serif;
   font-size:3rem;
   color:var(--white);
   margin-bottom:1rem;
@@ -306,7 +304,7 @@ nav{
 }
 
 .channel-cta p{
-  font-family:'Instrument Serif', serif;
+  font-family:'Source Serif 4', serif;
   font-size:1.05rem;
   line-height:1.8;
   color:rgba(255,255,255,0.5);
@@ -325,7 +323,7 @@ nav{
 }
 
 footer{
-  background:#060b14;
+  background:#203B4C;
   padding:2rem 0;
   text-align:center;
   color:rgba(255,255,255,0.3);
@@ -341,31 +339,14 @@ footer{
 }
 
 </style>
+<link rel="stylesheet" href="/brand.css">
 </head>
 
 <body>
 
-<nav>
-  <div class="nav-inner">
+<a class="skip-link" href="#main-content">Skip to content</a><nav class="brand-nav" aria-label="Primary"><div class="brand-inner"><a class="wordmark" href="/">HumAIn <span>Engineering</span></a><div class="brand-links"><a href="/">Home</a><a href="/services/">Services</a><a href="/tools/">Tools</a><a href="/insights/">Insights</a><a href="/videos/" aria-current="page">Videos</a><a href="/contact/">Contact</a></div></div></nav>
+<main id="main-content">
 
-    <a href="/" class="nav-brand">
-      <span class="nav-brand-hum">HUM</span>
-      <span class="nav-brand-ai">AI</span>
-      <span class="nav-brand-hum">N</span>
-      <span class="nav-brand-rest"> ENGINEERING</span>
-    </a>
-
-    <ul class="nav-links">
-      <li><a href="/">Home</a></li>
-      <li><a href="/services/">Services</a></li>
-      <li><a href="/tools/">Tools</a></li>
-      <li><a href="/insights/">Insights</a></li>
-      <li><a href="/videos/" class="active">Videos</a></li>
-      <li><a href="/contact/" class="nav-contact">Get in Touch</a></li>
-    </ul>
-
-  </div>
-</nav>
 
 <header class="page-header">
 
@@ -423,13 +404,12 @@ footer{
       <!-- VIDEO 1 -->
 
       <div
-        class="video-card"
-        onclick="window.open('https://www.youtube.com/watch?v=n4qok809c2I','_blank')">
+        class="video-card">
 
         <div class="video-thumb">
 
           <iframe
-            src="https://www.youtube.com/embed/n4qok809c2I?rel=0&modestbranding=1"
+            title="Operational risk assessment worked example" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/n4qok809c2I?rel=0&modestbranding=1"
             loading="lazy">
           </iframe>
 
@@ -451,7 +431,7 @@ footer{
 
           <div class="video-footer">
             <span class="video-dur">// Worked Example</span>
-            <span>↗</span>
+            <a href="https://www.youtube.com/watch?v=n4qok809c2I">Watch on YouTube <span aria-hidden="true">↗</span></a>
           </div>
 
         </div>
@@ -461,13 +441,12 @@ footer{
       <!-- VIDEO 2 -->
 
       <div
-        class="video-card"
-        onclick="window.open('https://www.youtube.com/watch?v=d0TuMJ6uyh0','_blank')">
+        class="video-card">
 
         <div class="video-thumb">
 
           <iframe
-            src="https://www.youtube.com/embed/d0TuMJ6uyh0?rel=0&modestbranding=1"
+            title="Safeguards and independent protection layers" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/d0TuMJ6uyh0?rel=0&modestbranding=1"
             loading="lazy">
           </iframe>
 
@@ -489,7 +468,7 @@ footer{
 
           <div class="video-footer">
             <span class="video-dur">// Technical Explanation</span>
-            <span>↗</span>
+            <a href="https://www.youtube.com/watch?v=d0TuMJ6uyh0">Watch on YouTube <span aria-hidden="true">↗</span></a>
           </div>
 
         </div>
@@ -499,13 +478,12 @@ footer{
       <!-- VIDEO 3 -->
 
       <div
-        class="video-card"
-        onclick="window.open('https://youtu.be/rFwsBNSWygw','_blank')">
+        class="video-card">
 
         <div class="video-thumb">
 
           <iframe
-            src="https://www.youtube.com/embed/rFwsBNSWygw?rel=0&modestbranding=1"
+            title="Probability of failure on demand" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/rFwsBNSWygw?rel=0&modestbranding=1"
             loading="lazy">
           </iframe>
 
@@ -527,7 +505,7 @@ footer{
 
           <div class="video-footer">
             <span class="video-dur">// Short Explanation</span>
-            <span>↗</span>
+            <a href="https://youtu.be/rFwsBNSWygw">Watch on YouTube <span aria-hidden="true">↗</span></a>
           </div>
 
         </div>
@@ -563,15 +541,8 @@ footer{
 
 </section>
 
-<footer>
-
-  <div class="container">
-
-    © 2026 HUMAIN Engineering. All rights reserved.
-
-  </div>
-
-</footer>
+</main>
+<footer class="brand-footer"><div class="brand-inner"><strong>HumAIn Engineering</strong><span>Process safety · Functional safety</span><a href="/contact/">Contact</a></div></footer>
 
 </body>
 </html>
