@@ -6,44 +6,41 @@
   <title>Engineering Tools — HUMAIN Engineering</title>
   <meta name="description" content="Free process safety and engineering calculation tools. ALARP/CBA, Pneumatic Pressure Test stored energy, and more — AI-generated, engineer-validated."/>
   
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  
   <style>
     /* EXACT STYLES FROM INDEX.HTML */
     :root {
-      --ink:       #0a0f1a;
-      --ink-soft:  #1c2333;
-      --steel:     #2d3a52;
-      --fog:       #f2f4f7;
+      --ink:       #142b3c;
+      --ink-soft:  #153749;
+      --steel:     #17566a;
+      --fog:       #f1f5f7;
       --white:     #ffffff;
-      --rule:      #dde2eb;
-      --accent:    #c8861a;
-      --accent2:   #1a6fc8;
-      --muted:     #6b7a96;
-      --live:      #1a9e6f;
+      --rule:      #d2dfe4;
+      --accent:    #167386;
+      --accent2:   #17566a;
+      --muted:     #52636c;
+      --live:      #267452;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; font-size: 16px; }
-    body { font-family: 'Instrument Sans', sans-serif; background: var(--white); color: var(--ink); overflow-x: hidden; }
+    body { font-family:var(--font-brand); background: var(--white); color: var(--ink); overflow-x: hidden; }
     .container { max-width: 1140px; margin: 0 auto; padding: 0 2rem; }
 
     /* NAV REPLICA */
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-      background: rgba(10,15,26,0.96); backdrop-filter: blur(16px);
+      background: rgba(20,43,60,0.96); backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(255,255,255,0.07);
     }
     .nav-inner { max-width: 1140px; margin: 0 auto; padding: 0 2rem; height: 62px; display: flex; align-items: center; justify-content: space-between; }
     .nav-brand { display: flex; align-items: baseline; text-decoration: none; }
-    .nav-brand-hum { font-family:'Syne',sans-serif; font-weight:800; font-size:1.35rem; color:var(--white); letter-spacing:1px; }
-    .nav-brand-ai { font-family:'Syne',sans-serif; font-weight:800; font-size:1.35rem; color:var(--accent); letter-spacing:1px; }
-    .nav-brand-rest { font-family:'Syne',sans-serif; font-weight:400; font-size:0.9rem; color:rgba(255,255,255,0.5); letter-spacing:4px; margin-left:4px; }
+    .nav-brand-hum { font-family:var(--font-brand); font-weight:800; font-size:1.35rem; color:var(--white); letter-spacing:1px; }
+    .nav-brand-ai { font-family:var(--font-brand); font-weight:800; font-size:1.35rem; color:var(--accent); letter-spacing:1px; }
+    .nav-brand-rest { font-family:var(--font-brand); font-weight:400; font-size:0.9rem; color:rgba(255,255,255,0.5); letter-spacing:4px; margin-left:4px; }
     
     .nav-links { display:flex; gap:2.5rem; list-style:none; align-items: center; }
     .nav-links a { color:rgba(255,255,255,0.6); text-decoration:none; font-size:0.85rem; font-weight:500; }
-    .nav-contact { color: var(--accent) !important; border: 1px solid rgba(200,134,26,0.4); padding: 7px 16px; border-radius: 4px; }
+    .nav-contact { color: var(--accent) !important; border: 1px solid rgba(22,115,134,0.4); padding: 7px 16px; border-radius: 4px; }
 
     /* HERO SECTION */
     .hero {
@@ -59,8 +56,8 @@
       background: repeating-linear-gradient(90deg, var(--accent) 0px, var(--accent) 40px, var(--ink) 40px, var(--ink) 80px);
     }
     .hero-content { position: relative; z-index: 2; }
-    .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; margin-bottom: 1.5rem; line-height: 1.1; }
-    .hero p { font-family: 'Instrument Serif', serif; font-size: 1.5rem; color: rgba(255,255,255,0.6); max-width: 600px; }
+    .hero h1 { font-family:var(--font-brand); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; margin-bottom: 1.5rem; line-height: 1.1; }
+    .hero p { font-family:var(--font-brand); font-size: 1.5rem; color: rgba(255,255,255,0.6); max-width: 600px; }
 
     /* TOOLS LIST (MATCHING THE FEATURED TOOLS GRID STYLE) */
     .tools-section { padding: 80px 0; }
@@ -79,37 +76,45 @@
     }
     .tool-row:last-child { border-bottom: none; }
     .tool-row:hover { background: var(--fog); }
-    .tool-row-num { font-family: 'Courier New', monospace; font-size: 0.8rem; color: var(--muted); }
-    .tool-row-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.25rem; margin-bottom: 6px; }
+    .tool-row-num { font-family:var(--font-brand); font-size: 0.8rem; color: var(--muted); }
+    .tool-row-title { font-family:var(--font-brand); font-weight: 700; font-size: 1.25rem; margin-bottom: 6px; }
     .tool-row-desc { color: var(--muted); font-size: 0.95rem; }
     .tool-arrow { font-size: 1.5rem; color: var(--rule); transition: 0.2s; }
     .tool-row:hover .tool-arrow { color: var(--accent); transform: translateX(5px); }
 
     /* FOOTER (UPDATED LOGO WEIGHT) */
-    footer { background: #060b14; color: var(--white); padding: 80px 0 40px; margin-top: 100px; }
+    footer { background: #142b3c; color: var(--white); padding: 80px 0 40px; margin-top: 100px; }
     .footer-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; margin-bottom: 60px; }
     
     /* Footer Logo: Bold "ENGINEERING" as requested */
-    .footer-brand-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem; letter-spacing: 1px; }
+    .footer-brand-name { font-family:var(--font-brand); font-weight: 800; font-size: 1.3rem; letter-spacing: 1px; }
     .footer-brand-name span { color: var(--accent); }
     .footer-brand-name .bold-eng { color: var(--white); margin-left: 5px; }
 
     .footer-nav { display: flex; gap: 80px; }
-    .footer-col h4 { font-family: 'Syne', sans-serif; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 24px; color: var(--accent); }
+    .footer-col h4 { font-family:var(--font-brand); font-size: 0.8rem; text-transform: uppercase; margin-bottom: 24px; color: var(--accent); }
     .footer-col ul { list-style: none; }
     .footer-col li { margin-bottom: 12px; }
     .footer-col a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.9rem; }
     .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; display: flex; justify-content: space-between; font-size: 0.8rem; opacity: 0.5; }
+  
+    .filter-bar {flex-wrap:wrap;gap:8px;}
+    .tool-row-state {display:flex;flex-direction:column;align-items:flex-end;gap:8px;}
+    .catalog-status {font-size:.78rem;font-weight:700;white-space:nowrap;}
+    .catalog-live {color:#267452;}
+    .catalog-pending {color:#946315;}
+    .tool-planned:hover {background:transparent;}
+    @media(max-width:600px){.tool-row{grid-template-columns:26px minmax(0,1fr);gap:12px;padding:18px 10px}.tool-row-state{grid-column:2;align-items:flex-start}.tool-row-title{font-size:1.05rem}.filter-btn{white-space:normal}}
   </style>
+  <link rel="stylesheet" href="../brand.css">
+<link rel="icon" type="image/png" href="../assets/humain-icon.png">
+<link rel="apple-touch-icon" href="../assets/humain-icon.png">
 </head>
 <body>
 
 <nav>
   <div class="nav-inner">
-    <a href="/" class="nav-brand">
-      <span class="nav-brand-hum">HUM</span><span class="nav-brand-ai">AI</span><span class="nav-brand-hum">N</span>
-      <span class="nav-brand-rest">ENGINEERING</span>
-    </a>
+    <a href="/" class="nav-brand"><img class="brand-logo" src="../assets/humain-logo-dark.webp" width="900" height="191" alt="HumAIn Engineering LTD"></a>
     <ul class="nav-links">
   <li><a href="/">Home</a></li>
   <li><a href="/services/">Services</a></li>
@@ -126,44 +131,79 @@
   <div class="hero-stripe"></div>
   <div class="container hero-content">
     <h1>Engineering <span style="color:var(--accent)">Tools</span></h1>
-    <p>AI-enabled, engineer-validated calculation tools for process safety, mechanical integrity, and regulatory compliance.</p>
+    <p>Practical engineering tools for process safety, functional safety, mechanical integrity, consequence modelling and regulatory compliance. New modules are released following technical validation.</p>
   </div>
 </section>
 
 <main class="container tools-section">
-  <div class="filter-bar">
-    <button class="filter-btn active" onclick="filter('all', this)">All Tools</button>
-    <button class="filter-btn" onclick="filter('safety', this)">Process Safety</button>
-    <button class="filter-btn" onclick="filter('mechanical', this)">Mechanical</button>
+  <div class="filter-bar" aria-label="Tool categories">
+    <button type="button" class="filter-btn active" aria-pressed="true" onclick="filter('all', this)">All tools</button>
+    <button type="button" class="filter-btn" aria-pressed="false" onclick="filter('safety', this)">Process &amp; functional safety</button>
+    <button type="button" class="filter-btn" aria-pressed="false" onclick="filter('mechanical', this)">Mechanical &amp; integrity</button>
+    <button type="button" class="filter-btn" aria-pressed="false" onclick="filter('consequence', this)">Consequence modelling</button>
+    <button type="button" class="filter-btn" aria-pressed="false" onclick="filter('compliance', this)">Compliance</button>
   </div>
-
   <div class="tools-grid">
     <a href="/tools/alarp-cba.html" class="tool-row" data-cat="safety">
       <div class="tool-row-num">01</div>
-      <div>
-        <div class="tool-row-title">ALARP / CBA Tool</div>
-        <div class="tool-row-desc">Cost-Benefit Analysis for demonstrating ALARP in high-hazard industries.</div>
-      </div>
-      <div class="tool-arrow">→</div>
+      <div><div class="tool-row-title">ALARP / Cost-Benefit Analysis</div><div class="tool-row-desc">Risk reduction and cost-benefit assessment for ALARP demonstration.</div></div>
+      <div class="tool-row-state"><span class="catalog-status catalog-live">Available</span><span class="tool-arrow">→</span></div>
     </a>
-
     <a href="/tools/pneumatic-pressure-test.html" class="tool-row" data-cat="mechanical">
       <div class="tool-row-num">02</div>
-      <div>
-        <div class="tool-row-title">Pneumatic Test Energy</div>
-        <div class="tool-row-desc">Stored energy and exclusion zone calculations per ASME PCC-2.</div>
-      </div>
-      <div class="tool-arrow">→</div>
+      <div><div class="tool-row-title">Pneumatic Test Energy</div><div class="tool-row-desc">Stored energy and exclusion-zone assessment.</div></div>
+      <div class="tool-row-state"><span class="catalog-status catalog-live">Available</span><span class="tool-arrow">→</span></div>
     </a>
-
-    <a href="/tools/HUMAIN_COMAH_Notification_Builder.html" class="tool-row" data-cat="safety">
+    <a href="/tools/HUMAIN_COMAH_Notification_Builder.html" class="tool-row" data-cat="compliance">
       <div class="tool-row-num">03</div>
-      <div>
-        <div class="tool-row-title">COMAH Notification Builder</div>
-        <div class="tool-row-desc">Identify and aggregate dangerous substances for COMAH Regulation 6.</div>
-      </div>
-      <div class="tool-arrow">→</div>
+      <div><div class="tool-row-title">COMAH Notification Builder</div><div class="tool-row-desc">Dangerous substance identification and aggregation for notification preparation.</div></div>
+      <div class="tool-row-state"><span class="catalog-status catalog-live">Available</span><span class="tool-arrow">→</span></div>
     </a>
+    <article class="tool-row tool-planned" data-cat="safety">
+      <div class="tool-row-num">04</div>
+      <div><div class="tool-row-title">HAZOP Workbench</div><div class="tool-row-desc">Structured nodes, guidewords, deviations, safeguards and action tracking.</div></div>
+      <div class="tool-row-state"><span class="catalog-status catalog-pending">In development</span></div>
+    </article>
+    <article class="tool-row tool-planned" data-cat="safety">
+      <div class="tool-row-num">05</div>
+      <div><div class="tool-row-title">LOPA Assessment</div><div class="tool-row-desc">Initiating-event frequencies, independent protection layers and risk assessment.</div></div>
+      <div class="tool-row-state"><span class="catalog-status catalog-pending">In development</span></div>
+    </article>
+    <article class="tool-row tool-planned" data-cat="safety">
+      <div class="tool-row-num">06</div>
+      <div><div class="tool-row-title">SIL Verification</div><div class="tool-row-desc">SIF reliability verification against the assigned SIL target; not SIL determination.</div></div>
+      <div class="tool-row-state"><span class="catalog-status catalog-pending">In development</span></div>
+    </article>
+    <article class="tool-row tool-planned" data-cat="safety">
+      <div class="tool-row-num">07</div>
+      <div><div class="tool-row-title">Process Safety Time</div><div class="tool-row-desc">Estimate available safeguard response time for process deviations.</div></div>
+      <div class="tool-row-state"><span class="catalog-status catalog-pending">In development</span></div>
+    </article>
+    <article class="tool-row tool-planned" data-cat="mechanical">
+      <div class="tool-row-num">08</div>
+      <div><div class="tool-row-title">Nelson Curve / HTHA Screening</div><div class="tool-row-desc">Material screening using temperature and hydrogen partial pressure; source data required.</div></div>
+      <div class="tool-row-state"><span class="catalog-status catalog-pending">Data pending</span></div>
+    </article>
+    <article class="tool-row tool-planned" data-cat="mechanical">
+      <div class="tool-row-num">09</div>
+      <div><div class="tool-row-title">Pressure Safety Valve Sizing</div><div class="tool-row-desc">Relief-load and required orifice-area calculations for defined scenarios.</div></div>
+      <div class="tool-row-state"><span class="catalog-status catalog-pending">Planned</span></div>
+    </article>
+    <article class="tool-row tool-planned" data-cat="consequence">
+      <div class="tool-row-num">10</div>
+      <div><div class="tool-row-title">Gas &amp; Liquid Release Rate</div><div class="tool-row-desc">Source-term estimates for gas and liquid releases.</div></div>
+      <div class="tool-row-state"><span class="catalog-status catalog-pending">Planned</span></div>
+    </article>
+    <article class="tool-row tool-planned" data-cat="mechanical">
+      <div class="tool-row-num">11</div>
+      <div><div class="tool-row-title">Flange Equivalent Leak Area</div><div class="tool-row-desc">Estimate equivalent release area from defined flange leakage assumptions.</div></div>
+      <div class="tool-row-state"><span class="catalog-status catalog-pending">Planned</span></div>
+    </article>
+    <article class="tool-row tool-planned" data-cat="consequence">
+      <div class="tool-row-num">12</div>
+      <div><div class="tool-row-title">Toxic &amp; Flammable Dispersion</div><div class="tool-row-desc">Screening dispersion and consequence contours for defined release scenarios.</div></div>
+      <div class="tool-row-state"><span class="catalog-status catalog-pending">Planned</span></div>
+    </article>
   </div>
 </main>
 
@@ -171,7 +211,7 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="footer-brand-name">HUM<span>AI</span>N <span class="bold-eng">ENGINEERING</span></div>
+        <div class="footer-brand-name"><img class="brand-logo" src="../assets/humain-logo-dark.webp" width="900" height="191" alt="HumAIn Engineering LTD"></div>
         <div style="color: rgba(255,255,255,0.5); font-size: 0.9rem; margin-top: 12px;">AI-enabled HSEQI tools and consultancy.</div>
       </div>
       <div class="footer-nav">
@@ -202,8 +242,9 @@
 
 <script>
 function filter(cat, btn) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.filter-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
   btn.classList.add('active');
+  btn.setAttribute('aria-pressed','true');
   document.querySelectorAll('.tool-row').forEach(row => {
     row.style.display = (cat === 'all' || row.getAttribute('data-cat') === cat) ? 'grid' : 'none';
   });
