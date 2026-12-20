@@ -1,0 +1,55 @@
+/* HumAIn Engineering – Academy-inspired website brand tokens.
+   Public-site presentation only. Engineering calculator styles are independent. */
+:root{
+  --ink:#142b3c;
+  --ink-soft:#153749;
+  --steel:#17566a;
+  --fog:#f1f5f7;
+  --white:#ffffff;
+  --rule:#d2dfe4;
+  --accent:#167386;
+  --accent2:#17566a;
+  --muted:#52636c;
+  --live:#267452;
+  --aqua:#92d9db;
+  --action:#247d89;
+  --gold:#f5c569;
+  --font-brand:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --hero-gradient:radial-gradient(circle at 78% 40%,#18586a 0,#153749 45%,#1a0405 100%);
+}
+body,button,input,select,textarea {font-family:var(--font-brand);}
+body {background:var(--fog);}
+nav {background:var(--ink);}
+.nav-brand-ai,.footer-brand-name span {color:var(--aqua);}
+.nav-links a,.nav-brand-rest {color:rgba(255,255,255,.82);}
+.nav-links .nav-contact {color:var(--aqua)!important;border-color:rgba(146,217,219,.55);}
+.nav-links .nav-contact:hover {background:var(--aqua);color:var(--ink)!important;border-color:var(--aqua);}
+.hero,.page-hero,.page-header {background:var(--hero-gradient);}
+.hero h1,.page-hero h1,.page-header h1 {font-weight:800;letter-spacing:-.035em;}
+.hero h1 em,.hero h1 .amber,.page-header h1 span {color:var(--aqua);-webkit-text-stroke:0;}
+.hero-eyebrow span,.hero .section-tag,.page-hero .section-tag,.page-header .section-tag {color:var(--gold);font-weight:800;letter-spacing:.14em;}
+.hero-eyebrow-line,.page-hero .section-tag::before {background:var(--gold);}
+.hero-desc,.hero p,.page-hero p,.page-header p {color:rgba(255,255,255,.94);}
+.hero-desc strong {font-style:normal;}
+.cred-val span {color:var(--aqua);}
+.cred-label {color:#d2dfe4;}
+.btn-amber,.btn-blue,.btn-submit,.notify-form button {background:var(--action);color:#fff;font-weight:750;}
+.btn-amber:hover,.btn-blue:hover,.btn-submit:hover,.notify-form button:hover {background:var(--accent2);color:#fff;box-shadow:none;}
+.btn-ghost {color:#fff;border-color:rgba(255,255,255,.65);font-weight:700;}
+.ticker {background:var(--aqua);}
+.ticker-track span {color:var(--ink);}
+.section-difference,.section-approach,.section-editorial,.channel-cta,footer {background:var(--ink);}
+.section-difference,.section-approach,.section-editorial,.channel-cta,footer,.hero,.page-hero,.page-header,.article-card-top {--accent:var(--aqua);--muted:#d2dfe4;}
+.section-difference p,.section-approach p,.section-editorial p,.channel-cta p {color:rgba(255,255,255,.85);}
+.diff-card:hover,.approach-step:hover,.editorial-principle:hover {background:var(--steel);}
+.service-cell:hover .sc-num {color:var(--aqua);}
+.service-cell:hover .sc-desc {color:rgba(255,255,255,.85);}
+.sb-soon,.status-coming,.insight-coming {color:#946315;}
+.footer-col a,.footer-brand-tag,.footer-copy,.footer-legal a {color:rgba(255,255,255,.78);}
+.footer-col h4 {color:#d2dfe4;}
+.section-tag,.hero-eyebrow span {font-weight:800;}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {outline:3px solid #2676a6;outline-offset:3px;}
+/* The home CTA is dark; services CTA is light. */
+.section-cta:has(.cta-inner) {--accent:var(--aqua);--muted:#d2dfe4;}
+.cta-inner p {color:rgba(255,255,255,.9);}
+.article-card-top .article-topic {color:var(--aqua);}

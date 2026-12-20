@@ -8,21 +8,18 @@
 
 <meta name="description" content="Technical engineering videos from HUMAIN Engineering covering process safety, LOPA, ORA, SIL, IPLs, PFD, and engineering decision support."/>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-
 <style>
 
 :root{
-  --ink:#0a0f1a;
-  --ink-soft:#1c2333;
-  --steel:#2d3a52;
-  --fog:#f2f4f7;
+  --ink:#142b3c;
+  --ink-soft:#153749;
+  --steel:#17566a;
+  --fog:#f1f5f7;
   --white:#ffffff;
-  --rule:#dde2eb;
-  --accent:#c8861a;
-  --accent2:#1a6fc8;
-  --muted:#6b7a96;
+  --rule:#d2dfe4;
+  --accent:#167386;
+  --accent2:#17566a;
+  --muted:#52636c;
 }
 
 *, *::before, *::after{
@@ -36,7 +33,7 @@ html{
 }
 
 body{
-  font-family:'Instrument Sans', sans-serif;
+  font-family:var(--font-brand);
   background:var(--white);
   color:var(--ink);
   overflow-x:hidden;
@@ -54,7 +51,7 @@ nav{
   left:0;
   right:0;
   z-index:200;
-  background:rgba(10,15,26,0.96);
+  background:rgba(20,43,60,0.96);
   backdrop-filter:blur(16px);
   border-bottom:1px solid rgba(255,255,255,0.07);
 }
@@ -76,21 +73,21 @@ nav{
 }
 
 .nav-brand-hum{
-  font-family:'Syne',sans-serif;
+  font-family:var(--font-brand);
   font-weight:800;
   font-size:1.35rem;
   color:var(--white);
 }
 
 .nav-brand-ai{
-  font-family:'Syne',sans-serif;
+  font-family:var(--font-brand);
   font-weight:800;
   font-size:1.35rem;
   color:var(--accent);
 }
 
 .nav-brand-rest{
-  font-family:'Syne',sans-serif;
+  font-family:var(--font-brand);
   font-size:0.9rem;
   color:rgba(255,255,255,0.5);
   letter-spacing:4px;
@@ -117,7 +114,7 @@ nav{
 
 .nav-contact{
   color:var(--accent) !important;
-  border:1px solid rgba(200,134,26,0.4);
+  border:1px solid rgba(22,115,134,0.4);
   padding:7px 16px;
   border-radius:4px;
 }
@@ -145,7 +142,7 @@ nav{
 }
 
 .page-header h1{
-  font-family:'Syne',sans-serif;
+  font-family:var(--font-brand);
   font-weight:800;
   font-size:clamp(2.4rem,5vw,4rem);
   color:var(--white);
@@ -157,7 +154,7 @@ nav{
 }
 
 .page-header p{
-  font-family:'Instrument Serif', serif;
+  font-family:var(--font-brand);
   font-size:1.15rem;
   line-height:1.8;
   color:rgba(255,255,255,0.55);
@@ -177,7 +174,7 @@ nav{
 }
 
 .ticker-track span{
-  font-family:'Courier New', monospace;
+  font-family:var(--font-brand);
   font-size:0.75rem;
   font-weight:600;
   color:var(--ink);
@@ -204,7 +201,7 @@ nav{
 }
 
 .section-title h2{
-  font-family:'Syne',sans-serif;
+  font-family:var(--font-brand);
   font-size:2.5rem;
   margin-bottom:1rem;
 }
@@ -252,7 +249,7 @@ nav{
 }
 
 .video-topic{
-  font-family:'Courier New', monospace;
+  font-family:var(--font-brand);
   font-size:0.65rem;
   color:var(--accent2);
   text-transform:uppercase;
@@ -261,7 +258,7 @@ nav{
 }
 
 .video-body h3{
-  font-family:'Syne',sans-serif;
+  font-family:var(--font-brand);
   font-size:1rem;
   line-height:1.4;
   margin-bottom:0.8rem;
@@ -283,7 +280,7 @@ nav{
 }
 
 .video-dur{
-  font-family:'Courier New', monospace;
+  font-family:var(--font-brand);
   font-size:0.65rem;
   color:var(--muted);
 }
@@ -295,7 +292,7 @@ nav{
 }
 
 .channel-cta h2{
-  font-family:'Syne',sans-serif;
+  font-family:var(--font-brand);
   font-size:3rem;
   color:var(--white);
   margin-bottom:1rem;
@@ -306,7 +303,7 @@ nav{
 }
 
 .channel-cta p{
-  font-family:'Instrument Serif', serif;
+  font-family:var(--font-brand);
   font-size:1.05rem;
   line-height:1.8;
   color:rgba(255,255,255,0.5);
@@ -325,7 +322,7 @@ nav{
 }
 
 footer{
-  background:#060b14;
+  background:#142b3c;
   padding:2rem 0;
   text-align:center;
   color:rgba(255,255,255,0.3);
@@ -341,6 +338,7 @@ footer{
 }
 
 </style>
+  <link rel="stylesheet" href="../brand.css">
 </head>
 
 <body>
